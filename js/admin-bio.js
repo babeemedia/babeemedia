@@ -190,15 +190,7 @@ function buildBioPageHtml(b) {
         <span class="bio-text">Bio</span>
       </div>
       <div class="bio-header-actions">
-        <a href="../bio.html" class="home-icon-btn bio-top-icon" title="BaBee Bio">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="8" r="4"></circle>
-            <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"></path>
-          </svg>
-        </a>
-        <a href="../index.html" class="home-icon-btn" title="Home">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg>
-        </a>
+        <a href="../bio.html" class="bio-all-btn" title="All Bios">All</a>
       </div>
     </div>
   </header>

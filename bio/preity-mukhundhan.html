@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="stylesheet" href="../css/style.css?v=18" />
-  <link rel="stylesheet" href="../css/bio.css?v=7" />
+  <link rel="stylesheet" href="../css/style.css?v=19" />
+  <link rel="stylesheet" href="../css/bio.css?v=8" />
 </head>
 <body class="bio-body">
   <header class="site-header">
@@ -20,15 +20,7 @@
         <span class="bio-text">Bio</span>
       </div>
       <div class="bio-header-actions">
-        <a href="../bio.html" class="home-icon-btn bio-top-icon" title="BaBee Bio">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="8" r="4"></circle>
-            <path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"></path>
-          </svg>
-        </a>
-        <a href="../index.html" class="home-icon-btn" title="Home">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg>
-        </a>
+        <a href="../bio.html" class="bio-all-btn" title="All Bios">All</a>
       </div>
     </div>
   </header>
@@ -48,11 +40,9 @@
         </div>
       </div>
 
-      <div class="bio-profile-text">
-        <p>Preity Mukhundhan is an Indian actress, model, and trained dancer who works primarily in Tamil, Telugu, and Malayalam cinema. Born in Tiruchirappalli, Tamil Nadu, she trained in Bharatanatyam from a young age and pursued a B.Tech in Electronics and Communication Engineering at NIT Tiruchirappalli before beginning her modeling career in commercials and print campaigns.</p>
+      <div class="bio-profile-text"><p>Preity Mukhundhan is an Indian actress, model, and trained dancer who works primarily in Tamil, Telugu, and Malayalam cinema. Born in Tiruchirappalli, Tamil Nadu, she trained in Bharatanatyam from a young age and pursued a B.Tech in Electronics and Communication Engineering at NIT Tiruchirappalli before beginning her modeling career in commercials and print campaigns.</p>
         <p>She gained widespread popularity through hit music videos such as "Muttu Mu2" and the chartbuster "Aasa Kooda" before making her feature film debut in 2024 with the Telugu comedy "Om Bheem Bush" and the Tamil romantic drama "Star."</p>
-        <p>Preity quickly expanded her pan-Indian presence with prominent roles in "Kannappa," "Maine Pyar Kiya," "Sarvam Maya," "Blast," "Idhayam Murali," and "Anbil Avan," establishing herself as one of South Indian cinema's fastest-rising stars.</p>
-      </div>
+        <p>Preity quickly expanded her pan-Indian presence with prominent roles in "Kannappa," "Maine Pyar Kiya," "Sarvam Maya," "Blast," "Idhayam Murali," and "Anbil Avan," establishing herself as one of South Indian cinema's fastest-rising stars.</p></div>
 
       <div class="bio-gallery-head">
         <h2>Gallery</h2>
@@ -85,32 +75,23 @@
   </footer>
 
   <script>
-    let pendingUrl = "";
-    let countdownTimer = null;
-
+    let pendingUrl = "", countdownTimer = null;
     function openDownloadModal(url) {
       pendingUrl = url;
       const modal = document.getElementById("downloadModal");
       const btn = document.getElementById("unlockDownloadBtn");
       const txt = document.getElementById("countdownText");
-      btn.disabled = true;
-      btn.textContent = "Download Now";
+      btn.disabled = true; btn.textContent = "Download Now";
       txt.textContent = "Please wait 5 seconds...";
       modal.classList.remove("hidden");
-
       let s = 5;
       clearInterval(countdownTimer);
       countdownTimer = setInterval(() => {
         s--;
         if (s > 0) txt.textContent = "Please wait " + s + " second" + (s > 1 ? "s" : "") + "...";
-        else {
-          clearInterval(countdownTimer);
-          txt.textContent = "Download unlocked!";
-          btn.disabled = false;
-        }
+        else { clearInterval(countdownTimer); txt.textContent = "Download unlocked!"; btn.disabled = false; }
       }, 1000);
     }
-
     document.getElementById("unlockDownloadBtn").addEventListener("click", async () => {
       if (!pendingUrl) return;
       try {
@@ -118,26 +99,17 @@
         const blob = await res.blob();
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "babee-photo.jpg";
-        a.click();
-        URL.revokeObjectURL(a.href);
-      } catch (err) {
-        window.open(pendingUrl, "_blank");
-      }
+        a.download = "babee-photo.jpg"; a.click(); URL.revokeObjectURL(a.href);
+      } catch (err) { window.open(pendingUrl, "_blank"); }
       document.getElementById("downloadModal").classList.add("hidden");
     });
-
     document.querySelector("[data-close='downloadModal']").addEventListener("click", () => {
       document.getElementById("downloadModal").classList.add("hidden");
       clearInterval(countdownTimer);
     });
 
-    function norm(s) {
-      return String(s || "").toLowerCase().replace(/^#/, "").replace(/[-_\s.]+/g, "");
-    }
-    const nameNorm = "preitymukhundhan";
-    const slugNorm = "preitymukhundhan";
-    const bioTagsNorm = ["indianactress","southindiancinema","kollywood","tollywood","celebritybio"];
+    function norm(s) { return String(s || "").toLowerCase().replace(/^#/, "").replace(/[-_\s.]+/g, ""); }
+    const nameNorm = "preitymukhundhan", slugNorm = "preitymukhundhan", bioTagsNorm = ["indianactress","southindiancinema","kollywood","tollywood","celebritybio"];
 
     fetch("https://raw.githubusercontent.com/babeemedia/babeemedia/main/data/images.json?t=" + Date.now(), { cache: "no-store" })
       .then(r => r.json()).then(images => {
@@ -149,15 +121,11 @@
           return false;
         });
         const gallery = document.getElementById("bioGallery");
-        if (!matched.length) {
-          gallery.innerHTML = "<p class='bio-gallery-empty'>No images yet.</p>";
-          return;
-        }
+        if (!matched.length) { gallery.innerHTML = "<p class='bio-gallery-empty'>No images yet.</p>"; return; }
         matched.forEach(img => {
           const tile = document.createElement("div");
           tile.className = "bio-gallery-tile";
-          tile.innerHTML = '<img src="' + img.imgUrl + '" alt="' + img.title + '" loading="lazy" draggable="false" />' +
-            '<button class="bio-dl-btn">Download</button>';
+          tile.innerHTML = '<img src="' + img.imgUrl + '" alt="' + img.title + '" loading="lazy" draggable="false" /><button class="bio-dl-btn">Download</button>';
           tile.querySelector(".bio-dl-btn").addEventListener("click", () => openDownloadModal(img.imgUrl));
           gallery.appendChild(tile);
         });

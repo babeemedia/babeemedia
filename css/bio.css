@@ -266,3 +266,24 @@
   width: 34px;
   height: 34px;
 }
+
+/* Simple All button in bio header */
+.bio-all-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #e8eaed;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.bio-all-btn:hover {
+  border-color: rgba(200, 212, 226, 0.45);
+  color: #fff;
+}
