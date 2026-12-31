@@ -1,0 +1,24 @@
+/* Bio admin specific tweaks */
+.bio-brand-wrap { display: inline-flex; align-items: baseline; gap: 6px; }
+.bio-text {
+  font-family: 'Syne', system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #9aa2af;
+}
+
+.admin-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  outline: none;
+  resize: vertical;
+}
+.admin-form textarea:focus {
+  border-color: rgba(196, 208, 222, 0.48);
+}
