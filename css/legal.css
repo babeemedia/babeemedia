@@ -79,3 +79,57 @@
   color: #6f7885;
   font-style: italic;
 }
+
+/* Contact button icon in text */
+.contact-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #e8eaed;
+  text-decoration: none;
+  margin: 0 2px;
+}
+.contact-inline-btn svg {
+  width: 13px;
+  height: 13px;
+}
+.contact-inline-btn:hover {
+  border-color: rgba(200, 212, 226, 0.45);
+  color: #fff;
+}
+
+/* Contact page card */
+.contact-card {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.contact-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.contact-icon svg { width: 16px; height: 16px; }
+.contact-note { margin: 10px 0 0; font-size: 0.78rem; color: var(--muted); }
