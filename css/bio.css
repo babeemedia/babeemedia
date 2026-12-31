@@ -254,3 +254,15 @@
   width: 132px;
   height: 132px;
 }
+
+/* Header right-side action icons */
+.bio-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.bio-header-actions .home-icon-btn {
+  width: 34px;
+  height: 34px;
+}
