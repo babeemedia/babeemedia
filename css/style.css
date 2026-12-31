@@ -941,3 +941,16 @@ img {
   border-color: rgba(200, 212, 226, 0.45);
   color: #fff;
 }
+
+/* Ensure footer contact icon stays compact */
+.footer-contact-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+}
+.footer-contact-btn svg {
+  width: 16px;
+  height: 16px;
+}
