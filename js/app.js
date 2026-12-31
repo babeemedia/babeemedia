@@ -13,6 +13,7 @@ const BUILDER_DONE_KEY = "babee_builder_done";
 const USER_PREFS_KEY = "babee_user_prefs";
 
 let images = JSON.parse(localStorage.getItem("babee_images") || "null") || [];
+let imagesLoadedFromGitHub = false;
 let userPrefs = JSON.parse(localStorage.getItem(USER_PREFS_KEY) || "null") || {
   age: "",
   gender: "",
@@ -253,6 +254,25 @@ function getFilteredImages() {
   return list;
 }
 
+
+// Live data fetch from GitHub repo
+async function fetchImagesFromGitHub() {
+  if (imagesLoadedFromGitHub) return;
+  try {
+    const url = "https://raw.githubusercontent.com/babeemedia/babeemedia/main/data/images.json";
+    const res = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("GitHub fetch failed");
+    const data = await res.json();
+    if (Array.isArray(data)) {
+      images = data;
+      localStorage.setItem("babee_images", JSON.stringify(images));
+      imagesLoadedFromGitHub = true;
+    }
+  } catch (err) {
+    console.warn("Could not load live images.json:", err);
+  }
+}
+
 function renderGrid() {
   const list = getFilteredImages();
   gridEl.innerHTML = "";
@@ -410,13 +430,6 @@ searchInput.addEventListener("input", (e) => {
 });
 
 // Init
-updatePrefBar();
-renderGrid();
-
-if (!localStorage.getItem(BUILDER_DONE_KEY)) {
-  openBuilder();
-}
-
 // ---- Prevent long-press / right-click saving & dragging images ----
 document.addEventListener("contextmenu", (e) => {
   if (e.target && (e.target.tagName === "IMG" || e.target.closest(".photo-tile, .related-tile, .detail-img-wrap"))) {
@@ -434,3 +447,13 @@ document.addEventListener("dragstart", (e) => {
 document.querySelectorAll("img").forEach((img) => {
   img.setAttribute("draggable", "false");
 });
+
+// Load live data first, then render
+(async function startApp() {
+  await fetchImagesFromGitHub();
+  if (typeof updatePrefBar === "function") updatePrefBar();
+  renderGrid();
+  if (!localStorage.getItem(BUILDER_DONE_KEY)) {
+    openBuilder();
+  }
+})();
