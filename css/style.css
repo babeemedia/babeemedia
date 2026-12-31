@@ -916,3 +916,28 @@ img {
   font-size: 0.78rem;
   color: var(--muted);
 }
+
+/* Mini Contact icon button in footer */
+.footer-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #e8eaed;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.footer-contact-btn svg {
+  width: 14px;
+  height: 14px;
+}
+.footer-contact-btn:hover {
+  border-color: rgba(200, 212, 226, 0.45);
+  color: #fff;
+}
