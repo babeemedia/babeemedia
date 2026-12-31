@@ -897,3 +897,22 @@ img {
     max-width: 1100px;
   }
 }
+
+/* Sequential ad slots in download modal */
+.ad-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  border: 1px dashed rgba(176,190,206,0.28);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.ad-slot.ad-hidden { display: none; }
+#adSlot1 { height: 60px; }
+#adSlot2 { height: 250px; }
+.ad-placeholder {
+  font-size: 0.78rem;
+  color: var(--muted);
+}

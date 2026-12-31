@@ -366,13 +366,72 @@ detailDownloadBtn.addEventListener("click", () => {
   openDownloadModal(activeDetailImg);
 });
 
+let adTimer1 = null;
+let adTimer2 = null;
+
+function injectAdSlot(slotId, html) {
+  const slot = document.getElementById(slotId);
+  if (!slot) return;
+  slot.innerHTML = html;
+  // HTML-এ থাকা script ট্যাগগুলোকে execute করার জন্য
+  slot.querySelectorAll("script").forEach(old => {
+    const s = document.createElement("script");
+    [...old.attributes].forEach(a => s.setAttribute(a.name, a.value));
+    s.text = old.textContent;
+    old.replaceWith(s);
+  });
+}
+
+const AD_320x50 = `<script>
+  atOptions = {
+    'key' : '3cec4bd4aa702105face9d9c4d0ad39e',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/3cec4bd4aa702105face9d9c4d0ad39e"></script>`;
+
+const AD_300x250 = `<script>
+  atOptions = {
+    'key' : 'fc2ab2b85c7b3d75517e9f869d34920b',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/fc2ab2b85c7b3d75517e9f869d34920b"></script>`;
+
 function openDownloadModal(img) {
   pendingDownloadUrl = img.imgUrl;
   unlockDownloadBtn.disabled = true;
   unlockDownloadBtn.textContent = "Download Now";
   countdownText.textContent = "Please wait 5 seconds...";
 
+  // আগের অ্যাড রিসেট
+  const slot1 = document.getElementById("adSlot1");
+  const slot2 = document.getElementById("adSlot2");
+  if (slot1) slot1.innerHTML = "";
+  if (slot2) slot2.innerHTML = "";
+  if (slot1) slot1.classList.add("ad-hidden");
+  if (slot2) slot2.classList.add("ad-hidden");
+
+  clearTimeout(adTimer1);
+  clearTimeout(adTimer2);
+
   downloadModal.classList.remove("hidden");
+
+  // ০ সেকেন্ডে প্রথম অ্যাড (320x50)
+  injectAdSlot("adSlot1", AD_320x50);
+  if (slot1) slot1.classList.remove("ad-hidden");
+
+  // ২.৫ সেকেন্ডে দ্বিতীয় অ্যাড (300x250)
+  adTimer2 = setTimeout(() => {
+    injectAdSlot("adSlot2", AD_300x250);
+    if (slot2) slot2.classList.remove("ad-hidden");
+  }, 2500);
 
   let seconds = 5;
   clearInterval(countdownTimer);
