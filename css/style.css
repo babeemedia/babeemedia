@@ -954,3 +954,20 @@ img {
   width: 16px;
   height: 16px;
 }
+
+/* Fix footer contact icon centering */
+.footer-col .footer-contact-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  margin: 0 0 8px 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.footer-col .footer-contact-btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
