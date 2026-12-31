@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BaBee — Admin Panel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/admin.css" />
+</head>
+<body class="admin-body">
+
+  <header class="site-header">
+    <div class="header-inner admin-header">
+      <a href="./index.html" class="brand" aria-label="BaBee Home">
+        <span class="brand-word">
+          <span class="brand-ba">Ba</span><span class="brand-bee">Bee</span>
+        </span>
+      </a>
+      <span class="admin-badge">Admin Panel</span>
+    </div>
+  </header>
+
+  <main class="admin-container">
+
+    <!-- GitHub Required Key Only -->
+    <section class="panel api-bar">
+      <div class="api-bar-left">
+        <h3>GitHub Fine-grained Key <span class="req-badge">Required</span></h3>
+        <p>Required for read &amp; write (Contents: Read and write)</p>
+      </div>
+      <div class="api-bar-right">
+        <input id="githubKeyInput" type="password" placeholder="Paste GitHub Fine-grained Key..." required />
+        <button id="saveGithubKeyBtn" type="button" class="btn btn-ghost">Save</button>
+      </div>
+    </section>
+
+    <div class="admin-grid">
+
+      <!-- Editor Form -->
+      <section class="panel form-panel">
+        <div class="panel-head">
+          <h2 id="formTitle">Add New Image</h2>
+          <button id="resetFormBtn" type="button" class="btn btn-ghost btn-sm">Clear</button>
+        </div>
+
+        <form id="imageForm" class="admin-form">
+          <input type="hidden" id="editId" />
+
+          <label class="field">
+            <span>Title</span>
+            <input id="titleInput" type="text" placeholder="e.g. Misty Mountain Sunrise" required />
+          </label>
+
+          <!-- ImgBB File Upload + Preview -->
+          <div class="field">
+            <span>Image File (Auto Upload)</span>
+            <div class="upload-box" id="uploadBox">
+              <input id="fileInput" type="file" accept="image/*" hidden />
+              <button type="button" id="chooseFileBtn" class="btn btn-ghost">
+                Select Image File
+              </button>
+              <span id="uploadStatus" class="upload-status">No file selected</span>
+            </div>
+            <div id="previewWrap" class="preview-wrap hidden">
+              <img id="previewImg" src="" alt="Preview" />
+            </div>
+          </div>
+
+          <!-- Hidden Direct Link (auto-filled) -->
+          <div class="field hidden" aria-hidden="true">
+            <label for="imgUrlInput">Image Direct Link</label>
+            <input id="imgUrlInput" type="url" tabindex="-1" />
+          </div>
+
+          <label class="field">
+            <span>Hashtags (3–7 tags, comma separated)</span>
+            <input id="hashtagsInput" type="text" placeholder="#nature, #sunrise, #mountain, #calm" required />
+            <small id="tagHint" class="field-hint">0 tags (needs 3–7)</small>
+          </label>
+
+          <label class="field">
+            <span>SEO Title (for Google)</span>
+            <input id="seoTitleInput" type="text" placeholder="Misty Mountain Sunrise HD Wallpaper" />
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Source Name (optional)</span>
+              <input id="sourceNameInput" type="text" placeholder="e.g. Unsplash" />
+            </label>
+
+            <label class="field">
+              <span>Source URL (optional · internal)</span>
+              <input id="sourceUrlInput" type="url" placeholder="https://unsplash.com/..." />
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Publish Image</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Saved Images List -->
+      <section class="panel list-panel">
+        <div class="panel-head">
+          <h2>Published Images (<span id="listCount">0</span>)</h2>
+          <button id="exportJsonBtn" type="button" class="btn btn-ghost btn-sm">Export JSON</button>
+        </div>
+
+        <div id="adminList" class="admin-list"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/admin.js"></script>
+</body>
+</html>
