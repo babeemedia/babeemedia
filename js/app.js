@@ -1,76 +1,18 @@
-const sampleImages = [
-  {
-    id: "img_001",
-    title: "Misty Mountain Sunrise",
-    imgUrl: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
-    hashtags: ["#nature", "#sunrise", "#mountain", "#landscape"],
-    seoTitle: "Misty Mountain Sunrise HD Wallpaper",
-    sourceName: "Unsplash",
-    credit: "© Unsplash Contributor",
-    copyright: "© Unsplash Contributor",
-    usage: "Licensed / Embed-allowed"
-  },
-  {
-    id: "img_002",
-    title: "Minimal Desk Setup",
-    imgUrl: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80",
-    hashtags: ["#minimal", "#desk", "#workspace", "#tech"],
-    seoTitle: "Minimal Desk Setup Aesthetic Wallpaper",
-    sourceName: "Unsplash",
-    credit: "© Unsplash Contributor",
-    copyright: "© Unsplash Contributor",
-    usage: "Licensed / Embed-allowed"
-  },
-  {
-    id: "img_003",
-    title: "Quiet Forest Path",
-    imgUrl: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80",
-    hashtags: ["#forest", "#nature", "#green", "#calm"],
-    seoTitle: "Quiet Forest Path Nature Photo",
-    sourceName: "Unsplash",
-    credit: "© Unsplash Contributor",
-    copyright: "© Unsplash Contributor",
-    usage: "Licensed / Embed-allowed"
-  },
-  {
-    id: "img_004",
-    title: "Soft Ocean Waves",
-    imgUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
-    hashtags: ["#ocean", "#beach", "#waves", "#travel"],
-    seoTitle: "Soft Ocean Waves Beach Wallpaper",
-    sourceName: "Unsplash",
-    credit: "© Unsplash Contributor",
-    copyright: "© Unsplash Contributor",
-    usage: "Licensed / Embed-allowed"
-  },
-  {
-    id: "img_005",
-    title: "Night City Lights",
-    imgUrl: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=80",
-    hashtags: ["#city", "#night", "#urban", "#lights"],
-    seoTitle: "Night City Lights Urban Photography",
-    sourceName: "Unsplash",
-    credit: "© Unsplash Contributor",
-    copyright: "© Unsplash Contributor",
-    usage: "Licensed / Embed-allowed"
-  },
-  {
-    id: "img_006",
-    title: "Coffee & Morning Light",
-    imgUrl: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
-    hashtags: ["#coffee", "#morning", "#lifestyle", "#aesthetic"],
-    seoTitle: "Coffee Morning Light Aesthetic Photo",
-    sourceName: "Unsplash",
-    credit: "© Unsplash Contributor",
-    copyright: "© Unsplash Contributor",
-    usage: "Licensed / Embed-allowed"
-  }
-];
+const CATEGORY_MAP = {
+  "Nature": ["#nature", "#forest", "#green", "#mountain"],
+  "Minimal": ["#minimal", "#desk", "#workspace"],
+  "Urban": ["#city", "#urban", "#night", "#lights"],
+  "Travel": ["#travel", "#beach", "#ocean", "#waves"],
+  "Aesthetic": ["#aesthetic", "#lifestyle", "#morning", "#coffee"],
+  "Tech": ["#tech", "#workspace"],
+  "Calm": ["#calm", "#green", "#ocean"],
+  "Sunrise": ["#sunrise", "#nature"]
+};
 
 const BUILDER_DONE_KEY = "babee_builder_done";
 const USER_PREFS_KEY = "babee_user_prefs";
 
-let images = JSON.parse(localStorage.getItem("babee_images") || "null") || sampleImages;
+let images = JSON.parse(localStorage.getItem("babee_images") || "null") || [];
 let userPrefs = JSON.parse(localStorage.getItem(USER_PREFS_KEY) || "null") || {
   age: "",
   gender: "",
@@ -80,12 +22,12 @@ let searchQuery = "";
 
 const gridEl = document.getElementById("imageGrid");
 const searchInput = document.getElementById("searchInput");
-const prefBar = document.getElementById("prefBar");
-const prefSummary = document.getElementById("prefSummary");
-const changePrefBtn = document.getElementById("changePrefBtn");
+const personalizeBtn = document.getElementById("personalizeBtn");
+const prefSummary = null;
+const changePrefBtn = personalizeBtn;
 
 const builderModal = document.getElementById("builderModal");
-const builderStepLabel = document.getElementById("builderStepLabel");
+const builderStepLabel = document.getElementById("builderStepLabel"); // optional
 const builderCloseBtn = document.getElementById("builderCloseBtn");
 
 const stepAge = document.getElementById("stepAge");
@@ -96,7 +38,9 @@ const ageInput = document.getElementById("ageInput");
 const ageNextBtn = document.getElementById("ageNextBtn");
 const genderGrid = document.getElementById("genderGrid");
 const genderNextBtn = document.getElementById("genderNextBtn");
-const builderTags = document.getElementById("builderTags");
+const builderTags = null;
+const categoryRow1 = document.getElementById("categoryRow1");
+const categoryRow2 = document.getElementById("categoryRow2");
 const builderTagHint = document.getElementById("builderTagHint");
 const tagsFinishBtn = document.getElementById("tagsFinishBtn");
 
@@ -104,6 +48,8 @@ const detailModal = document.getElementById("detailModal");
 const detailImg = document.getElementById("detailImg");
 const detailTitle = document.getElementById("detailTitle");
 const detailTags = document.getElementById("detailTags");
+const detailSourceSmall = document.getElementById("detailSourceSmall");
+const relatedGrid = document.getElementById("relatedGrid");
 const detailCreditBtn = document.getElementById("detailCreditBtn");
 const detailDownloadBtn = document.getElementById("detailDownloadBtn");
 
@@ -131,29 +77,41 @@ function collectAllTags() {
 }
 
 function renderBuilderTags() {
-  const allTags = collectAllTags();
-  builderTags.innerHTML = "";
+  const cats = Object.keys(CATEGORY_MAP);
+  if (!images.length) {
+    if (categoryRow1) categoryRow1.innerHTML = '<span class="builder-sub">No images yet — categories will appear after publishing.</span>';
+    if (categoryRow2) categoryRow2.innerHTML = '';
+    return;
+  }
+  const half = Math.ceil(cats.length / 2);
+  const row1 = cats.slice(0, half);
+  const row2 = cats.slice(half);
 
-  allTags.forEach(tag => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "builder-tag-chip" + (draftTags.has(tag) ? " selected" : "");
-    btn.textContent = tag;
-    btn.onclick = () => {
-      if (draftTags.has(tag)) {
-        draftTags.delete(tag);
-      } else {
-        if (draftTags.size >= 7) return;
-        draftTags.add(tag);
-      }
-      renderBuilderTags();
-    };
-    builderTags.appendChild(btn);
-  });
+  function drawRow(container, list) {
+    if (!container) return;
+    container.innerHTML = "";
+    list.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "builder-tag-chip" + (draftTags.has(cat) ? " selected" : "");
+      btn.textContent = cat;
+      btn.onclick = () => {
+        if (draftTags.has(cat)) draftTags.delete(cat);
+        else if (draftTags.size < 7) draftTags.add(cat);
+        renderBuilderTags();
+      };
+      container.appendChild(btn);
+    });
+  }
+
+  drawRow(categoryRow1, row1);
+  drawRow(categoryRow2, row2);
 
   const count = draftTags.size;
-  builderTagHint.textContent = `${count} selected · pick 3–7 to shape your feed.`;
-  builderTagHint.style.color = count >= 3 && count <= 7 ? "#86efac" : "var(--muted)";
+  if (builderTagHint) {
+    builderTagHint.textContent = `${count} selected · pick 3–7 categories.`;
+    builderTagHint.style.color = count >= 3 && count <= 7 ? "#86efac" : "var(--muted)";
+  }
 }
 
 function setBuilderStep(step) {
@@ -163,20 +121,24 @@ function setBuilderStep(step) {
 
   if (step === 1) {
     stepAge.classList.remove("hidden");
-    builderStepLabel.textContent = "1 / 3";
+    if (builderStepLabel) builderStepLabel.textContent = "Personalize";
   } else if (step === 2) {
     stepGender.classList.remove("hidden");
-    builderStepLabel.textContent = "2 / 3";
+    if (builderStepLabel) builderStepLabel.textContent = "Personalize";
   } else {
     stepTags.classList.remove("hidden");
-    builderStepLabel.textContent = "3 / 3";
+    if (builderStepLabel) builderStepLabel.textContent = "Personalize";
   }
 }
 
 function openBuilder() {
   draftAge = userPrefs.age || "";
   draftGender = userPrefs.gender || "";
-  draftTags = new Set((userPrefs.hashtags || []).map(t => t.toLowerCase()));
+  draftTags = new Set();
+  const saved = userPrefs.categories || [];
+  if (saved.length) {
+    saved.forEach(c => draftTags.add(c));
+  }
 
   ageInput.value = draftAge;
   renderBuilderTags();
@@ -190,10 +152,17 @@ function openBuilder() {
 }
 
 function finishBuilder() {
+  const selectedCats = Array.from(draftTags);
+  const mappedHashtags = new Set();
+  selectedCats.forEach(cat => {
+    (CATEGORY_MAP[cat] || []).forEach(t => mappedHashtags.add(t.toLowerCase()));
+  });
+
   userPrefs = {
     age: draftAge || "",
     gender: draftGender || "",
-    hashtags: Array.from(draftTags)
+    categories: selectedCats,
+    hashtags: Array.from(mappedHashtags)
   };
 
   localStorage.setItem(USER_PREFS_KEY, JSON.stringify(userPrefs));
@@ -204,17 +173,8 @@ function finishBuilder() {
 }
 
 function updatePrefBar() {
-  const parts = [];
-  if (userPrefs.age) parts.push(`Age ${userPrefs.age}`);
-  if (userPrefs.gender) parts.push(userPrefs.gender);
-  if (userPrefs.hashtags?.length) parts.push(userPrefs.hashtags.join(" "));
-
-  if (!parts.length) {
-    prefBar.classList.add("hidden");
-    return;
-  }
-  prefBar.classList.remove("hidden");
-  prefSummary.textContent = "Your feed: " + parts.join(" · ");
+  if (!personalizeBtn) return;
+  personalizeBtn.classList.remove("hidden");
 }
 
 // Builder events
@@ -297,6 +257,11 @@ function renderGrid() {
   const list = getFilteredImages();
   gridEl.innerHTML = "";
 
+  if (!list.length) {
+    gridEl.innerHTML = `<div class="feed-empty">No images yet. Check back soon.</div>`;
+    return;
+  }
+
   list.forEach(img => {
     const tile = document.createElement("div");
     tile.className = "photo-tile";
@@ -329,15 +294,46 @@ function openDetailModal(img) {
   detailImg.src = img.imgUrl;
   detailImg.alt = img.title;
   detailTitle.textContent = img.title;
-  detailTags.innerHTML = (img.hashtags || []).map(t => `<span>${t}</span>`).join("");
+
+  // ছোট Source title-এর নিচে (না থাকলে auto Collected)
+  const sourceLabel = (img.sourceName && img.sourceName.trim()) ? `© ${img.sourceName.trim()}` : "Collected";
+  if (detailSourceSmall) detailSourceSmall.textContent = sourceLabel;
+
+  // Hashtags UI-তে দেখাবে না (behind the screen)
+  if (detailTags) {
+    detailTags.innerHTML = (img.hashtags || []).map(t => `<span>${t}</span>`).join("");
+    detailTags.classList.add("hidden");
+  }
+
+  // Related images
+  const tags = (img.hashtags || []).map(t => t.toLowerCase());
+  const sameTag = images.filter(x => x.id !== img.id && (x.hashtags || []).some(t => tags.includes(t.toLowerCase())));
+  const rest = images.filter(x => x.id !== img.id && !sameTag.includes(x));
+  const related = [...sameTag, ...rest].slice(0, 8);
+
+  relatedGrid.innerHTML = "";
+  if (!related.length) {
+    relatedGrid.innerHTML = `<div class="related-empty">No related images yet.</div>`;
+  } else {
+    related.forEach(rel => {
+      const tile = document.createElement("div");
+      tile.className = "related-tile";
+      tile.innerHTML = `<img src="${rel.imgUrl}" alt="${rel.title}" loading="lazy" />`;
+      tile.addEventListener("click", () => openDetailModal(rel));
+      relatedGrid.appendChild(tile);
+    });
+  }
+
   detailModal.classList.remove("hidden");
+  const bottomHalf = detailModal.querySelector(".detail-bottom-half");
+  if (bottomHalf) bottomHalf.scrollTop = 0;
 }
 
 detailCreditBtn.addEventListener("click", () => {
   if (!activeDetailImg) return;
   const img = activeDetailImg;
   creditBody.innerHTML = `
-    <p><strong>Source:</strong> ${img.sourceName || "BaBee"}</p>
+    <p><strong>Source:</strong> ${(img.sourceName && img.sourceName.trim()) ? img.sourceName : "Collected"}</p>
     <p><strong>Credit:</strong> ${img.credit || img.copyright || "© BaBee"}</p>
     <p><strong>Copyright:</strong> ${img.copyright || "© BaBee"}</p>
     <p><strong>Usage:</strong> ${img.usage || "Licensed / Embed-allowed"}</p>
@@ -420,3 +416,21 @@ renderGrid();
 if (!localStorage.getItem(BUILDER_DONE_KEY)) {
   openBuilder();
 }
+
+// ---- Prevent long-press / right-click saving & dragging images ----
+document.addEventListener("contextmenu", (e) => {
+  if (e.target && (e.target.tagName === "IMG" || e.target.closest(".photo-tile, .related-tile, .detail-img-wrap"))) {
+    e.preventDefault();
+  }
+});
+
+document.addEventListener("dragstart", (e) => {
+  if (e.target && e.target.tagName === "IMG") {
+    e.preventDefault();
+  }
+});
+
+// Extra safety for older mobile browsers
+document.querySelectorAll("img").forEach((img) => {
+  img.setAttribute("draggable", "false");
+});
