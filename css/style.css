@@ -971,3 +971,20 @@ img {
   height: 16px;
   display: block;
 }
+
+/* Subtle Bio icon link in header */
+.bio-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #cfd5de;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.bio-nav-icon svg { width: 16px; height: 16px; }
+.bio-nav-icon:hover { border-color: rgba(200, 212, 226, 0.45); color: #fff; }
