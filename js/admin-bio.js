@@ -52,11 +52,12 @@ function showToast(msg) {
 }
 
 githubKeyInput.value = sessionStorage.getItem(GITHUB_KEY_STORE) || "";
-saveGithubKeyBtn.addEventListener("click", () => {
+saveGithubKeyBtn.addEventListener("click", async () => {
   const key = githubKeyInput.value.trim();
   if (!key) { alert("GitHub key required"); return; }
   sessionStorage.setItem(GITHUB_KEY_STORE, key);
   showToast("GitHub key saved ✓");
+  await loadBiosFromGithub();
 });
 
 function getGithubKey() {
@@ -478,5 +479,41 @@ exportJsonBtn.addEventListener("click", () => {
   URL.revokeObjectURL(a.href);
 });
 
-renderList();
-updateTagHint();
+
+async function loadBiosFromGithub() {
+  const key = getGithubKey();
+  if (!key) return;
+  try {
+    const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${BIOS_PATH}?ref=${BRANCH}`, {
+      headers: {
+        Authorization: `Bearer ${key}`,
+        Accept: "application/vnd.github+json"
+      }
+    });
+    if (res.status === 404) {
+      bios = [];
+      localStorage.setItem(BIOS_STORAGE, "[]");
+      renderList();
+      return;
+    }
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.message || "Read failed");
+    const text = fromBase64Utf8(json.content);
+    const parsed = JSON.parse(text || "[]");
+    bios = Array.isArray(parsed) ? parsed : [];
+    localStorage.setItem(BIOS_STORAGE, JSON.stringify(bios));
+    renderList();
+  } catch (err) {
+    console.error("loadBiosFromGithub error:", err);
+  }
+}
+
+// Init: পেজ খুললেই GitHub থেকে বায়ো লোড
+(async function initBioAdmin() {
+  renderList();
+  updateTagHint();
+  if (sessionStorage.getItem(GITHUB_KEY_STORE)) {
+    githubKeyInput.value = sessionStorage.getItem(GITHUB_KEY_STORE);
+    await loadBiosFromGithub();
+  }
+})();
