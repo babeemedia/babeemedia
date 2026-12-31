@@ -19,6 +19,9 @@
         <a href="../index.html" class="brand"><span class="brand-word"><span class="brand-ba">Ba</span><span class="brand-bee">Bee</span></span></a>
         <span class="bio-text">Bio</span>
       </div>
+      <a href="../bio.html" class="home-icon-btn" title="Back to Bio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
       <a href="../index.html" class="home-icon-btn" title="Home">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg>
       </a>
@@ -28,7 +31,12 @@
   <main class="bio-main">
     <article class="bio-profile">
       <div class="bio-profile-head">
-        <img src="https://i.ibb.co/0ybgFSfr/51450.jpg" alt="Preity Mukhundhan" class="bio-profile-photo" draggable="false" />
+        <div class="bio-profile-photo-wrap">
+          <a href="../bio.html" class="bio-back-btn" title="Back to Bio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"></path></svg>
+          </a>
+          <img src="https://i.ibb.co/0ybgFSfr/51450.jpg" alt="Preity Mukhundhan" class="bio-profile-photo" draggable="false" />
+        </div>
         <div>
           <h1>Preity Mukhundhan</h1>
           <p class="bio-profile-tag">Indian actress, model & dancer</p>
@@ -127,10 +135,20 @@
 
     fetch("https://raw.githubusercontent.com/babeemedia/babeemedia/main/data/images.json?t=" + Date.now(), { cache: "no-store" })
       .then(r => r.json()).then(images => {
-        const tags = ["#indianactress","#southindiancinema","#kollywood","#tollywood","#celebritybio"];
-        const matched = (images || []).filter(img =>
-          (img.hashtags || []).some(t => tags.includes(t.toLowerCase()))
-        );
+        function norm(s) {
+          return String(s || "").toLowerCase().replace(/^#/, "").replace(/[-_s.]+/g, "");
+        }
+        const nameNorm = norm("Preity Mukhundhan");
+        const slugNorm = norm("preity-mukhundhan");
+        const bioTagsNorm = ["indianactress","southindiancinema","kollywood","tollywood","celebritybio"];
+
+        const matched = (images || []).filter(img => {
+          const hashes = (img.hashtags || []).map(norm);
+          if (hashes.some(h => bioTagsNorm.includes(h))) return true;
+          if (hashes.some(h => h.includes(nameNorm) || nameNorm.includes(h))) return true;
+          if (hashes.some(h => h.includes(slugNorm) || slugNorm.includes(h))) return true;
+          return false;
+        });
         const gallery = document.getElementById("bioGallery");
         if (!matched.length) {
           gallery.innerHTML = "<p class='bio-gallery-empty'>No images yet.</p>";
