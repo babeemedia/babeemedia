@@ -453,7 +453,6 @@ document.querySelectorAll("img").forEach((img) => {
   await fetchImagesFromGitHub();
   if (typeof updatePrefBar === "function") updatePrefBar();
   renderGrid();
-  if (!localStorage.getItem(BUILDER_DONE_KEY)) {
-    openBuilder();
-  }
+  // Builder survey auto-open disabled — user can open via "Personalize" button
+  if (personalizeBtn) personalizeBtn.classList.remove("hidden");
 })();
