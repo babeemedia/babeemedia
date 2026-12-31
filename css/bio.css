@@ -114,3 +114,33 @@
   border-radius: 16px;
   background: var(--surface);
 }
+
+/* Brand + Bio tag together */
+.bio-brand-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.bio-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9aa2af;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  padding: 3px 8px;
+  border-radius: 999px;
+  line-height: 1;
+}
+
+/* Simplified bio-head */
+.bio-head {
+  margin-bottom: 14px;
+}
+.bio-head p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
