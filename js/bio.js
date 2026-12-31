@@ -10,11 +10,13 @@ function renderBios() {
   const list = bios.filter(b => {
     if (b.status && b.status !== "published") return false;
     if (!q) return true;
+    const norm = (s) => String(s || "").toLowerCase().replace(/^#/, "").replace(/[-_\s.]+/g, "");
+    const nq = norm(q);
     return (
-      (b.name || "").toLowerCase().includes(q) ||
-      (b.tagline || "").toLowerCase().includes(q) ||
-      (b.occupation || "").toLowerCase().includes(q) ||
-      (b.hashtags || []).some(t => t.toLowerCase().includes(q))
+      norm(b.name).includes(nq) ||
+      norm(b.tagline).includes(nq) ||
+      norm(b.occupation).includes(nq) ||
+      (b.hashtags || []).some(t => norm(t).includes(nq))
     );
   });
 
