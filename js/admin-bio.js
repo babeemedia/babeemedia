@@ -158,6 +158,15 @@ async function ghPut(path, contentStr, message) {
 function buildBioPageHtml(b) {
   const bioParas = (b.bio || "").split(/\n\s*\n/).map(p => `<p>${p.trim()}</p>`).join("\n        ");
   const tags = (b.hashtags || []).join(" ");
+  const ad320 = `<script>
+  atOptions = { 'key' : '3cec4bd4aa702105face9d9c4d0ad39e', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/3cec4bd4aa702105face9d9c4d0ad39e"></script>`;
+  const ad300 = `<script>
+  atOptions = { 'key' : 'fc2ab2b85c7b3d75517e9f869d34920b', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/fc2ab2b85c7b3d75517e9f869d34920b"></script>`;
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -170,7 +179,7 @@ function buildBioPageHtml(b) {
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="stylesheet" href="../css/style.css?v=18" />
-  <link rel="stylesheet" href="../css/bio.css?v=4" />
+  <link rel="stylesheet" href="../css/bio.css?v=5" />
 </head>
 <body class="bio-body">
   <header class="site-header">
@@ -212,13 +221,71 @@ function buildBioPageHtml(b) {
     </article>
   </main>
 
+  <!-- Download Modal -->
+  <div id="downloadModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <button class="modal-close" data-close="downloadModal">&times;</button>
+      <h3>Unlocking Download...</h3>
+      <div class="ad-slot ad-banner" id="adSlot1">${ad320}</div>
+      <div class="ad-slot ad-rect" id="adSlot2">${ad300}</div>
+      <p class="countdown-text" id="countdownText">Please wait 5 seconds...</p>
+      <button id="unlockDownloadBtn" class="btn btn-primary" disabled>Download Now</button>
+    </div>
+  </div>
+
   <footer class="bio-footer">
     <span>© 2026 BaBee. All rights reserved.</span>
     <span class="bio-footer-tag">Visuals, distilled.</span>
   </footer>
 
   <script>
-    // Load matching images from data/images.json
+    let pendingUrl = "";
+    let countdownTimer = null;
+
+    function openDownloadModal(url) {
+      pendingUrl = url;
+      const modal = document.getElementById("downloadModal");
+      const btn = document.getElementById("unlockDownloadBtn");
+      const txt = document.getElementById("countdownText");
+      btn.disabled = true;
+      btn.textContent = "Download Now";
+      txt.textContent = "Please wait 5 seconds...";
+      modal.classList.remove("hidden");
+
+      let s = 5;
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        s--;
+        if (s > 0) txt.textContent = "Please wait " + s + " second" + (s > 1 ? "s" : "") + "...";
+        else {
+          clearInterval(countdownTimer);
+          txt.textContent = "Download unlocked!";
+          btn.disabled = false;
+        }
+      }, 1000);
+    }
+
+    document.getElementById("unlockDownloadBtn").addEventListener("click", async () => {
+      if (!pendingUrl) return;
+      try {
+        const res = await fetch(pendingUrl);
+        const blob = await res.blob();
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "babee-photo.jpg";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      } catch (err) {
+        window.open(pendingUrl, "_blank");
+      }
+      document.getElementById("downloadModal").classList.add("hidden");
+    });
+
+    document.querySelector("[data-close='downloadModal']").addEventListener("click", () => {
+      document.getElementById("downloadModal").classList.add("hidden");
+      clearInterval(countdownTimer);
+    });
+
     fetch("https://raw.githubusercontent.com/babeemedia/babeemedia/main/data/images.json?t=" + Date.now(), { cache: "no-store" })
       .then(r => r.json()).then(images => {
         const tags = ${JSON.stringify((b.hashtags || []).map(t => t.toLowerCase()))};
@@ -233,7 +300,9 @@ function buildBioPageHtml(b) {
         matched.forEach(img => {
           const tile = document.createElement("div");
           tile.className = "bio-gallery-tile";
-          tile.innerHTML = '<img src="' + img.imgUrl + '" alt="' + img.title + '" loading="lazy" draggable="false" />';
+          tile.innerHTML = '<img src="' + img.imgUrl + '" alt="' + img.title + '" loading="lazy" draggable="false" />' +
+            '<button class="bio-dl-btn">Download</button>';
+          tile.querySelector(".bio-dl-btn").addEventListener("click", () => openDownloadModal(img.imgUrl));
           gallery.appendChild(tile);
         });
       });

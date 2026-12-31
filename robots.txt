@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /admin-bio.html
 
 Sitemap: https://babee.cc.cd/sitemap.xml
