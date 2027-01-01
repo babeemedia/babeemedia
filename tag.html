@@ -49,5 +49,25 @@
   </footer>
 
   <script src="./js/tag.js?v=1"></script>
+
+  <!-- Detail / View Card -->
+  <div id="detailModal" class="modal-backdrop hidden">
+    <div class="detail-sheet">
+      <div class="detail-top-half">
+        <button id="detailModalClose" class="modal-close sheet-close" aria-label="Close">&times;</button>
+        <div class="detail-img-wrap">
+          <img id="detailImg" src="" alt="" />
+        </div>
+        <div class="detail-meta-row">
+          <div class="detail-title-col">
+            <h3 id="detailTitle" class="detail-title"></h3>
+            <span id="detailSource" class="detail-source-small">Collected</span>
+          </div>
+          <button class="btn btn-primary btn-sm detail-dl-btn">Download</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>

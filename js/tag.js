@@ -9,6 +9,20 @@ function normalize(s) {
   return String(s || "").toLowerCase().replace(/^#/, "").replace(/[-_\s.]+/g, "");
 }
 
+function openDetailModal(img) {
+  const modal = document.getElementById("detailModal");
+  if (!modal) return;
+  document.getElementById("detailImg").src = img.imgUrl;
+  document.getElementById("detailImg").alt = img.title || "";
+  document.getElementById("detailTitle").textContent = img.title || "";
+  document.getElementById("detailSource").textContent = img.sourceName ? `© ${img.sourceName}` : "Collected";
+  modal.classList.remove("hidden");
+  modal.querySelector(".detail-dl-btn").onclick = () => {
+    modal.classList.add("hidden");
+    openDownloadModal(img.imgUrl);
+  };
+}
+
 function openDownloadModal(url) {
   // 5s countdown + 2 ad slots
   const modal = document.getElementById("downloadModal");
@@ -97,8 +111,8 @@ async function loadTagPage() {
         <img src="${img.imgUrl}" alt="${img.title}" loading="lazy" draggable="false" />
         <button class="bio-dl-btn">Download</button>
       `;
-      tile.querySelector(".bio-dl-btn").addEventListener("click", () => openDownloadModal(img.imgUrl));
-      tile.querySelector("img").addEventListener("click", () => openDownloadModal(img.imgUrl));
+      tile.querySelector(".bio-dl-btn").addEventListener("click", (e) => { e.stopPropagation(); openDownloadModal(img.imgUrl); });
+      tile.querySelector("img").addEventListener("click", () => openDetailModal(img));
       gallery.appendChild(tile);
     });
   } catch (err) {
@@ -107,3 +121,11 @@ async function loadTagPage() {
 }
 
 loadTagPage();
+
+
+document.addEventListener("click", (e) => {
+  if (e.target.id === "detailModalClose" || (e.target.dataset && e.target.dataset.close === "detailModal")) {
+    const modal = document.getElementById("detailModal");
+    if (modal) modal.classList.add("hidden");
+  }
+});

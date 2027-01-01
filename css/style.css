@@ -1101,3 +1101,21 @@ img {
   cursor: pointer;
 }
 .search-tag-clear:hover { color: #fff; }
+
+/* Fix detail sheet image border gap */
+.detail-top-half .detail-img-wrap {
+  border-radius: 0;
+  border: none;
+  margin: 0 0 10px;
+}
+.detail-top-half {
+  padding: 0 0 10px;
+}
+.detail-meta-row {
+  padding: 0 14px;
+}
+
+/* Tag page detail modal - reuse same styles */
+#detailModal .detail-sheet {
+  max-width: 560px;
+}

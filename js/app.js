@@ -505,9 +505,8 @@ function openDownloadModal(img) {
   pendingDownloadUrl = img.imgUrl;
   unlockDownloadBtn.disabled = true;
   unlockDownloadBtn.textContent = "Download Now";
-  countdownText.textContent = "Please wait 5 seconds...";
+  countdownText.textContent = "Loading ads...";
 
-  // আগের অ্যাড রিসেট
   const slot1 = document.getElementById("adSlot1");
   const slot2 = document.getElementById("adSlot2");
   if (slot1) slot1.innerHTML = "";
@@ -517,31 +516,34 @@ function openDownloadModal(img) {
 
   clearTimeout(adTimer1);
   clearTimeout(adTimer2);
+  clearInterval(countdownTimer);
 
   downloadModal.classList.remove("hidden");
 
-  // ০ সেকেন্ডে প্রথম অ্যাড (320x50)
+  // Ad 1 (320x50) inject
   injectAdSlot("adSlot1", AD_320x50);
   if (slot1) slot1.classList.remove("ad-hidden");
 
-  // ২.৫ সেকেন্ডে দ্বিতীয় অ্যাড (300x250)
+  // Ad 2 (300x250) inject after 2.5s
   adTimer2 = setTimeout(() => {
     injectAdSlot("adSlot2", AD_300x250);
     if (slot2) slot2.classList.remove("ad-hidden");
-  }, 2500);
 
-  let seconds = 5;
-  clearInterval(countdownTimer);
-  countdownTimer = setInterval(() => {
-    seconds--;
-    if (seconds > 0) {
-      countdownText.textContent = `Please wait ${seconds} second${seconds > 1 ? "s" : ""}...`;
-    } else {
-      clearInterval(countdownTimer);
-      countdownText.textContent = "Download unlocked!";
-      unlockDownloadBtn.disabled = false;
-    }
-  }, 1000);
+    // Ads loaded -> start 5s countdown
+    let seconds = 5;
+    countdownText.textContent = `Please wait ${seconds} seconds...`;
+    clearInterval(countdownTimer);
+    countdownTimer = setInterval(() => {
+      seconds--;
+      if (seconds > 0) {
+        countdownText.textContent = `Please wait ${seconds} second${seconds > 1 ? "s" : ""}...`;
+      } else {
+        clearInterval(countdownTimer);
+        countdownText.textContent = "Download unlocked!";
+        unlockDownloadBtn.disabled = false;
+      }
+    }, 1000);
+  }, 2500);
 }
 
 unlockDownloadBtn.addEventListener("click", async () => {
