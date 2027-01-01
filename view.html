@@ -10,7 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./css/style.css?v=26" />
   <link rel="stylesheet" href="./css/bio.css?v=11" />
-  <link rel="stylesheet" href="./css/view.css?v=2" />
+  <link rel="stylesheet" href="./css/view.css?v=5" />
 </head>
 <body class="view-body">
 
@@ -26,6 +26,9 @@
   <main class="view-main">
     <div class="view-image-wrap">
       <button id="closeViewBtn" class="view-close" aria-label="Close">&times;</button>
+      <div id="viewLoader" class="view-loader">
+        <div class="view-spinner"></div>
+      </div>
       <img id="viewImg" src="" alt="" draggable="false" />
     </div>
 
@@ -56,6 +59,6 @@
     </div>
   </div>
 
-  <script src="./js/view.js?v=4"></script>
+  <script src="./js/view.js?v=5"></script>
 </body>
 </html>

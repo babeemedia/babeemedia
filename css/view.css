@@ -167,3 +167,34 @@
   color: #fff;
   text-decoration: underline;
 }
+
+/* Image loading overlay */
+.view-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  z-index: 3;
+  transition: opacity 0.25s ease;
+}
+.view-loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.view-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(255,255,255,0.18);
+  border-top-color: #f3f4f6;
+  border-radius: 50%;
+  animation: babeeSpin 0.8s linear infinite;
+}
+#viewImg {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+#viewImg.loaded {
+  opacity: 1;
+}

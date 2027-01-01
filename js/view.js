@@ -75,6 +75,18 @@ document.addEventListener("click", async (e) => {
 
 function renderCurrent(img) {
   currentImg = img;
+  const loader = document.getElementById("viewLoader");
+  if (loader) loader.classList.remove("hidden");
+  viewImg.classList.remove("loaded");
+
+  viewImg.onload = () => {
+    viewImg.classList.add("loaded");
+    if (loader) loader.classList.add("hidden");
+  };
+  viewImg.onerror = () => {
+    viewImg.classList.add("loaded");
+    if (loader) loader.classList.add("hidden");
+  };
   viewImg.src = img.imgUrl;
   viewImg.alt = img.title || "";
   viewTitle.textContent = img.title || "";
