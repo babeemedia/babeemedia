@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disha Patani HD Wallpapers, Photos & Bio — BaBee</title>
+  <meta name="description" content="Explore Disha Patani's biography, career highlights, movies, and HD photos on BaBee." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../css/style.css?v=18" />
+  <link rel="stylesheet" href="../css/bio.css?v=7" />
+</head>
+<body class="bio-body">
+  <header class="site-header">
+    <div class="header-inner bio-header">
+      <div class="bio-brand-wrap">
+        <a href="../index.html" class="brand"><span class="brand-word"><span class="brand-ba">Ba</span><span class="brand-bee">Bee</span></span></a>
+        <span class="bio-text">Bio</span>
+      </div>
+      <div class="bio-header-actions">
+        <a href="../bio.html" class="bio-all-btn" title="All Bios">All</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="bio-main">
+    <article class="bio-profile">
+      <div class="bio-profile-head">
+        <img src="https://i.ibb.co/qLkC0J1R/51798.jpg" alt="Disha Patani" class="bio-profile-photo" draggable="false" />
+        <div>
+          <h1>Disha Patani</h1>
+          <p class="bio-profile-tag">Indian actress & model known for Bollywood action films and fitness</p>
+          <ul class="bio-facts">
+            <li><strong>Born:</strong> June 13, 1992</li>
+            <li><strong>Occupation:</strong> Actress, Model</li>
+            <li><strong>Known for:</strong> M.S. Dhoni: The Untold Story, Baaghi 2, Malang, Kalki 2898 AD, Welcome to the Jungle</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bio-profile-text">
+        <p>Disha Patani is an Indian actress and model who works primarily in Hindi cinema. Born in Bareilly, Uttar Pradesh, she first gained attention as the first runner-up at Pond's Femina Miss India Indore 2013 before making her acting debut in the Telugu action drama Loafer (2015).</p>
+        <p>Her Hindi film breakthrough came with the biographical sports drama M.S. Dhoni: The Untold Story (2016), where her portrayal of Priyanka Jha won her the IIFA Award for Star Debut of the Year (Female). She went on to star alongside Jackie Chan in the action-comedy Kung Fu Yoga (2017) and established herself in commercial Hindi cinema with hits such as Baaghi 2 (2018), Bharat (2019), and Malang (2020).</p>
+        <p>Widely recognized for her fitness, dance skills, and fashion sense, Patani has also appeared in major pan-Indian and ensemble productions including Kalki 2898 AD (2024), Kanguva (2024), Welcome to the Jungle (2026), and Awarapan 2 (2026). She was featured on Forbes India's Celebrity 100 list in 2019.</p>
+      </div>
+
+      <div class="bio-gallery-head">
+        <h2>Gallery</h2>
+        <p>#DishaPatani #Bollywood #Actress #Fitness #Celebrity</p>
+      </div>
+      <div id="bioGallery" class="bio-gallery"></div>
+    </article>
+  </main>
+
+  <!-- Download Modal -->
+  <div id="downloadModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <button class="modal-close" data-close="downloadModal">&times;</button>
+      <h3>Unlocking Download...</h3>
+      <div class="ad-slot ad-banner" id="adSlot1"><script>
+  atOptions = { 'key' : '3cec4bd4aa702105face9d9c4d0ad39e', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/3cec4bd4aa702105face9d9c4d0ad39e"></script></div>
+      <div class="ad-slot ad-rect" id="adSlot2"><script>
+  atOptions = { 'key' : 'fc2ab2b85c7b3d75517e9f869d34920b', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/fc2ab2b85c7b3d75517e9f869d34920b"></script></div>
+      <p class="countdown-text" id="countdownText">Please wait 5 seconds...</p>
+      <button id="unlockDownloadBtn" class="btn btn-primary" disabled>Download Now</button>
+    </div>
+  </div>
+
+  <footer class="bio-footer">
+    <span>© 2026 BaBee. All rights reserved.</span>
+    <span class="bio-footer-tag">Visuals, distilled.</span>
+  </footer>
+
+  <script>
+    let pendingUrl = "";
+    let countdownTimer = null;
+
+    function openDownloadModal(url) {
+      pendingUrl = url;
+      const modal = document.getElementById("downloadModal");
+      const btn = document.getElementById("unlockDownloadBtn");
+      const txt = document.getElementById("countdownText");
+      btn.disabled = true;
+      btn.textContent = "Download Now";
+      txt.textContent = "Please wait 5 seconds...";
+      modal.classList.remove("hidden");
+
+      let s = 5;
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        s--;
+        if (s > 0) txt.textContent = "Please wait " + s + " second" + (s > 1 ? "s" : "") + "...";
+        else {
+          clearInterval(countdownTimer);
+          txt.textContent = "Download unlocked!";
+          btn.disabled = false;
+        }
+      }, 1000);
+    }
+
+    document.getElementById("unlockDownloadBtn").addEventListener("click", async () => {
+      if (!pendingUrl) return;
+      try {
+        const res = await fetch(pendingUrl);
+        const blob = await res.blob();
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "babee-photo.jpg";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      } catch (err) {
+        window.open(pendingUrl, "_blank");
+      }
+      document.getElementById("downloadModal").classList.add("hidden");
+    });
+
+    document.querySelector("[data-close='downloadModal']").addEventListener("click", () => {
+      document.getElementById("downloadModal").classList.add("hidden");
+      clearInterval(countdownTimer);
+    });
+
+    fetch("https://raw.githubusercontent.com/babeemedia/babeemedia/main/data/images.json?t=" + Date.now(), { cache: "no-store" })
+      .then(r => r.json()).then(images => {
+        function norm(s) {
+          return String(s || "").toLowerCase().replace(/^#/, "").replace(/[-_s.]+/g, "");
+        }
+        const nameNorm = norm("Disha Patani");
+        const slugNorm = norm("disha-patani");
+        const bioTagsNorm = ["dishapatani","bollywood","actress","fitness","celebrity"];
+
+        const matched = (images || []).filter(img => {
+          const hashes = (img.hashtags || []).map(norm);
+          if (hashes.some(h => bioTagsNorm.includes(h))) return true;
+          if (hashes.some(h => h.includes(nameNorm) || nameNorm.includes(h))) return true;
+          if (hashes.some(h => h.includes(slugNorm) || slugNorm.includes(h))) return true;
+          return false;
+        });
+        const gallery = document.getElementById("bioGallery");
+        if (!matched.length) {
+          gallery.innerHTML = "<p class='bio-gallery-empty'>No images yet.</p>";
+          return;
+        }
+        matched.forEach(img => {
+          const tile = document.createElement("div");
+          tile.className = "bio-gallery-tile";
+          tile.innerHTML = '<img src="' + img.imgUrl + '" alt="' + img.title + '" loading="lazy" draggable="false" />' +
+            '<button class="bio-dl-btn">Download</button>';
+          tile.querySelector(".bio-dl-btn").addEventListener("click", () => openDownloadModal(img.imgUrl));
+          gallery.appendChild(tile);
+        });
+      });
+  </script>
+</body>
+</html>
