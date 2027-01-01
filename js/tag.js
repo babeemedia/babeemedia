@@ -20,7 +20,7 @@ function openDownloadModal(url) {
   const txt = document.getElementById("countdownText");
   btn.disabled = true;
   btn.textContent = "Download Now";
-  txt.textContent = "Please wait 5 seconds...";
+  txt.textContent = "Please wait 10 seconds...";
   modal.classList.remove("hidden");
 
   // inject ad codes
@@ -31,7 +31,7 @@ function openDownloadModal(url) {
     atOptions = { 'key' : 'fc2ab2b85c7b3d75517e9f869d34920b', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
   </script><script data-cfasync="false" src="https://bicea.org/22/fc2ab2b85c7b3d75517e9f869d34920b"></script>`;
 
-  let s = 5;
+  let s = 10;
   const timer = setInterval(() => {
     s--;
     if (s > 0) txt.textContent = `Please wait ${s} second${s > 1 ? "s" : ""}...`;

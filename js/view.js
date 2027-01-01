@@ -27,7 +27,7 @@ function openDownloadModal(url) {
   const btn = document.getElementById("unlockDownloadBtn");
   const txt = document.getElementById("countdownText");
   btn.disabled = true; btn.textContent = "Download Now";
-  txt.textContent = "Please wait 5 seconds...";
+  txt.textContent = "Please wait 10 seconds...";
   modal.classList.remove("hidden");
 
   document.getElementById("adSlot1").innerHTML = `<script>
@@ -37,7 +37,7 @@ function openDownloadModal(url) {
     atOptions = { 'key' : 'fc2ab2b85c7b3d75517e9f869d34920b', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
   </script><script data-cfasync="false" src="https://bicea.org/22/fc2ab2b85c7b3d75517e9f869d34920b"></script>`;
 
-  let s = 5;
+  let s = 10;
   clearInterval(window.__timer);
   window.__timer = setInterval(() => {
     s--;

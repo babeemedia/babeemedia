@@ -1246,3 +1246,60 @@ img {
   user-select: none;
   -webkit-user-drag: none;
 }
+
+/* Spinner overlay on loading tiles */
+.photo-tile .tile-spinner {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 26px; height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 2.5px solid rgba(255,255,255,0.18);
+  border-top-color: #f3f4f6;
+  border-radius: 50%;
+  animation: babeeSpin 0.8s linear infinite;
+  z-index: 2;
+  display: none;
+}
+.photo-tile.loading .tile-spinner { display: block; }
+
+@keyframes babeeSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Bigger download modal on mobile */
+#downloadModal .modal-card {
+  max-width: 480px;
+  width: 100%;
+  padding: 20px 18px 18px;
+  border-radius: 20px;
+}
+#downloadModal .modal-card h3 {
+  font-size: 1.08rem;
+  margin-bottom: 12px;
+}
+#downloadModal .ad-slot {
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+#downloadModal #adSlot1 {
+  height: 60px;
+}
+#downloadModal #adSlot2 {
+  height: 250px;
+}
+#downloadModal .countdown-text {
+  font-size: 0.92rem;
+  margin: 8px 0 14px;
+}
+#downloadModal #unlockDownloadBtn {
+  width: 100%;
+  padding: 13px;
+  font-size: 0.95rem;
+  border-radius: 12px;
+}
+@media (max-width: 420px) {
+  #downloadModal .modal-card {
+    max-width: 96vw;
+    padding: 18px 14px 16px;
+  }
+}

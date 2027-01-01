@@ -229,7 +229,7 @@ function buildBioPageHtml(b) {
       <h3>Unlocking Download...</h3>
       <div class="ad-slot ad-banner" id="adSlot1">${ad320}</div>
       <div class="ad-slot ad-rect" id="adSlot2">${ad300}</div>
-      <p class="countdown-text" id="countdownText">Please wait 5 seconds...</p>
+      <p class="countdown-text" id="countdownText">Please wait 10 seconds...</p>
       <button id="unlockDownloadBtn" class="btn btn-primary" disabled>Download Now</button>
     </div>
   </div>
@@ -250,10 +250,10 @@ function buildBioPageHtml(b) {
       const txt = document.getElementById("countdownText");
       btn.disabled = true;
       btn.textContent = "Download Now";
-      txt.textContent = "Please wait 5 seconds...";
+      txt.textContent = "Please wait 10 seconds...";
       modal.classList.remove("hidden");
 
-      let s = 5;
+      let s = 10;
       clearInterval(countdownTimer);
       countdownTimer = setInterval(() => {
         s--;

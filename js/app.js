@@ -303,6 +303,7 @@ function createPhotoTile(img) {
   tile.className = "photo-tile loading";
   tile.innerHTML = `
     <div class="tile-skeleton"></div>
+    <div class="tile-spinner"></div>
     <img src="${img.imgUrl}" alt="${img.title}" loading="lazy" />
     <button class="float-dl-btn" title="Download">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -512,7 +513,7 @@ function openDownloadModal(img) {
     if (slot2) slot2.classList.remove("ad-hidden");
 
     // Ads loaded -> start 5s countdown
-    let seconds = 5;
+    let seconds = 10;
     countdownText.textContent = `Please wait ${seconds} seconds...`;
     clearInterval(countdownTimer);
     countdownTimer = setInterval(() => {
