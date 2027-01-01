@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="stylesheet" href="../css/style.css?v=19" />
-  <link rel="stylesheet" href="../css/bio.css?v=8" />
+  <link rel="stylesheet" href="../css/style.css?v=20" />
+  <link rel="stylesheet" href="../css/bio.css?v=9" />
 </head>
 <body class="bio-body">
   <header class="site-header">
@@ -109,17 +109,17 @@
     });
 
     function norm(s) { return String(s || "").toLowerCase().replace(/^#/, "").replace(/[-_\s.]+/g, ""); }
-    const nameNorm = "preitymukhundhan", slugNorm = "preitymukhundhan", bioTagsNorm = ["indianactress","southindiancinema","kollywood","tollywood","celebritybio"];
+    const nameNorm = "preitymukhundhan", slugNorm = "preitymukhundhan";
 
     fetch("https://raw.githubusercontent.com/babeemedia/babeemedia/main/data/images.json?t=" + Date.now(), { cache: "no-store" })
       .then(r => r.json()).then(images => {
         const matched = (images || []).filter(img => {
           const hashes = (img.hashtags || []).map(norm);
-          if (hashes.some(h => bioTagsNorm.includes(h))) return true;
-          if (hashes.some(h => h.includes(nameNorm) || nameNorm.includes(h))) return true;
-          if (hashes.some(h => h.includes(slugNorm) || slugNorm.includes(h))) return true;
-          return false;
-        });
+          return hashes.some(h =>
+            h.includes(nameNorm) || nameNorm.includes(h) ||
+            h.includes(slugNorm) || slugNorm.includes(h)
+          );
+        }).slice(0, 7);
         const gallery = document.getElementById("bioGallery");
         if (!matched.length) { gallery.innerHTML = "<p class='bio-gallery-empty'>No images yet.</p>"; return; }
         matched.forEach(img => {

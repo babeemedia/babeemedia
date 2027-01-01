@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
-  <link rel="stylesheet" href="../css/style.css?v=18" />
-  <link rel="stylesheet" href="../css/bio.css?v=7" />
+  <link rel="stylesheet" href="../css/style.css?v=20" />
+  <link rel="stylesheet" href="../css/bio.css?v=9" />
 </head>
 <body class="bio-body">
   <header class="site-header">
@@ -40,11 +40,9 @@
         </div>
       </div>
 
-      <div class="bio-profile-text">
-        <p>Nora Fatehi is a Moroccan-Canadian dancer, actress, model, singer, and producer best known for her work across Hindi, Telugu, Malayalam, and Tamil cinema. Born and raised in Toronto, she began her screen career in 2014 with Roar: Tigers of the Sundarbans before gaining wider recognition through dance numbers in films such as Temper and Baahubali: The Beginning.</p>
+      <div class="bio-profile-text"><p>Nora Fatehi is a Moroccan-Canadian dancer, actress, model, singer, and producer best known for her work across Hindi, Telugu, Malayalam, and Tamil cinema. Born and raised in Toronto, she began her screen career in 2014 with Roar: Tigers of the Sundarbans before gaining wider recognition through dance numbers in films such as Temper and Baahubali: The Beginning.</p>
         <p>Her career breakthrough came in 2018 with the recreated track "Dilbar" in Satyameva Jayate, followed by chart-topping appearances like "O Saki Saki," "Kamariya," and "Garmi." She has also taken on acting roles in films including Street Dancer 3D, Bhuj: The Pride of India, Crakk, and Madgaon Express.</p>
-        <p>Beyond cinema, Fatehi has appeared on reality television as both a contestant and a judge, and has reached international audiences through multilingual music releases and global stages, including FIFA World Cup anthems and performances.</p>
-      </div>
+        <p>Beyond cinema, Fatehi has appeared on reality television as both a contestant and a judge, and has reached international audiences through multilingual music releases and global stages, including FIFA World Cup anthems and performances.</p></div>
 
       <div class="bio-gallery-head">
         <h2>Gallery</h2>
@@ -54,7 +52,6 @@
     </article>
   </main>
 
-  <!-- Download Modal -->
   <div id="downloadModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <button class="modal-close" data-close="downloadModal">&times;</button>
@@ -78,32 +75,23 @@
   </footer>
 
   <script>
-    let pendingUrl = "";
-    let countdownTimer = null;
-
+    let pendingUrl = "", countdownTimer = null;
     function openDownloadModal(url) {
       pendingUrl = url;
       const modal = document.getElementById("downloadModal");
       const btn = document.getElementById("unlockDownloadBtn");
       const txt = document.getElementById("countdownText");
-      btn.disabled = true;
-      btn.textContent = "Download Now";
+      btn.disabled = true; btn.textContent = "Download Now";
       txt.textContent = "Please wait 5 seconds...";
       modal.classList.remove("hidden");
-
       let s = 5;
       clearInterval(countdownTimer);
       countdownTimer = setInterval(() => {
         s--;
         if (s > 0) txt.textContent = "Please wait " + s + " second" + (s > 1 ? "s" : "") + "...";
-        else {
-          clearInterval(countdownTimer);
-          txt.textContent = "Download unlocked!";
-          btn.disabled = false;
-        }
+        else { clearInterval(countdownTimer); txt.textContent = "Download unlocked!"; btn.disabled = false; }
       }, 1000);
     }
-
     document.getElementById("unlockDownloadBtn").addEventListener("click", async () => {
       if (!pendingUrl) return;
       try {
@@ -111,46 +99,33 @@
         const blob = await res.blob();
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "babee-photo.jpg";
-        a.click();
-        URL.revokeObjectURL(a.href);
-      } catch (err) {
-        window.open(pendingUrl, "_blank");
-      }
+        a.download = "babee-photo.jpg"; a.click(); URL.revokeObjectURL(a.href);
+      } catch (err) { window.open(pendingUrl, "_blank"); }
       document.getElementById("downloadModal").classList.add("hidden");
     });
-
     document.querySelector("[data-close='downloadModal']").addEventListener("click", () => {
       document.getElementById("downloadModal").classList.add("hidden");
       clearInterval(countdownTimer);
     });
 
+    function norm(s) { return String(s || "").toLowerCase().replace(/^#/, "").replace(/[-_\s.]+/g, ""); }
+    const nameNorm = "norafatehi", slugNorm = "norafatehi";
+
     fetch("https://raw.githubusercontent.com/babeemedia/babeemedia/main/data/images.json?t=" + Date.now(), { cache: "no-store" })
       .then(r => r.json()).then(images => {
-        function norm(s) {
-          return String(s || "").toLowerCase().replace(/^#/, "").replace(/[-_s.]+/g, "");
-        }
-        const nameNorm = norm("Nora Fatehi");
-        const slugNorm = norm("nora-fatehi");
-        const bioTagsNorm = ["norafatehi","bollywood","dance","actress","celebrity"];
-
         const matched = (images || []).filter(img => {
           const hashes = (img.hashtags || []).map(norm);
-          if (hashes.some(h => bioTagsNorm.includes(h))) return true;
-          if (hashes.some(h => h.includes(nameNorm) || nameNorm.includes(h))) return true;
-          if (hashes.some(h => h.includes(slugNorm) || slugNorm.includes(h))) return true;
-          return false;
-        });
+          return hashes.some(h =>
+            h.includes(nameNorm) || nameNorm.includes(h) ||
+            h.includes(slugNorm) || slugNorm.includes(h)
+          );
+        }).slice(0, 7);
         const gallery = document.getElementById("bioGallery");
-        if (!matched.length) {
-          gallery.innerHTML = "<p class='bio-gallery-empty'>No images yet.</p>";
-          return;
-        }
+        if (!matched.length) { gallery.innerHTML = "<p class='bio-gallery-empty'>No images yet.</p>"; return; }
         matched.forEach(img => {
           const tile = document.createElement("div");
           tile.className = "bio-gallery-tile";
-          tile.innerHTML = '<img src="' + img.imgUrl + '" alt="' + img.title + '" loading="lazy" draggable="false" />' +
-            '<button class="bio-dl-btn">Download</button>';
+          tile.innerHTML = '<img src="' + img.imgUrl + '" alt="' + img.title + '" loading="lazy" draggable="false" /><button class="bio-dl-btn">Download</button>';
           tile.querySelector(".bio-dl-btn").addEventListener("click", () => openDownloadModal(img.imgUrl));
           gallery.appendChild(tile);
         });

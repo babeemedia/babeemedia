@@ -235,6 +235,16 @@ builderCloseBtn.addEventListener("click", () => {
 if (changePrefBtn) changePrefBtn.addEventListener("click", openBuilder);
 
 // --- Feed Filtering & Rendering ---
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 function getFilteredImages() {
   const q = searchQuery.trim().toLowerCase().replace(/^#/, "");
   const selectedTags = (userPrefs.hashtags || []).map(t => t.toLowerCase());
@@ -249,13 +259,16 @@ function getFilteredImages() {
     return titleMatch || seoMatch || tagMatch;
   });
 
-  // Apply builder hashtag preference if selected
   if (selectedTags.length) {
     const matched = list.filter(img =>
       (img.hashtags || []).some(t => selectedTags.includes(t.toLowerCase()))
     );
-    // If builder tags match nothing, fall back to full list so feed isn't empty
     if (matched.length) list = matched;
+  }
+
+  // সার্চ না থাকলে প্রতি রিফ্রেশে র‍্যান্ডম ১০–১২টি
+  if (!q && !selectedTags.length) {
+    list = shuffleArray(list).slice(0, 12);
   }
 
   return list;

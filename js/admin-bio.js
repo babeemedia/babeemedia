@@ -294,15 +294,15 @@ function buildBioPageHtml(b) {
         }
         const nameNorm = norm(${JSON.stringify(b.name || "")});
         const slugNorm = norm(${JSON.stringify(b.slug || "")});
-        const bioTagsNorm = ${JSON.stringify((b.hashtags || []).map(t => t.toLowerCase().replace(/^#/, "").replace(/[-_\s.]+/g, "")))};
 
+        // শুধু বায়োর নামের সাথে মিলে থাকা হ্যাশট্যাগ (জেনেরিক #Bollywood ইত্যাদি বাদ)
         const matched = (images || []).filter(img => {
           const hashes = (img.hashtags || []).map(norm);
-          if (hashes.some(h => bioTagsNorm.includes(h))) return true;
-          if (hashes.some(h => h.includes(nameNorm) || nameNorm.includes(h))) return true;
-          if (hashes.some(h => h.includes(slugNorm) || slugNorm.includes(h))) return true;
-          return false;
-        });
+          return hashes.some(h =>
+            h.includes(nameNorm) || nameNorm.includes(h) ||
+            h.includes(slugNorm) || slugNorm.includes(h)
+          );
+        }).slice(0, 7);
         const gallery = document.getElementById("bioGallery");
         if (!matched.length) {
           gallery.innerHTML = "<p class='bio-gallery-empty'>No images yet.</p>";
