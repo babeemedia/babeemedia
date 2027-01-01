@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tag — BaBee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./css/style.css?v=21" />
+  <link rel="stylesheet" href="./css/bio.css?v=10" />
+</head>
+<body class="bio-body">
+  <header class="site-header">
+    <div class="header-inner bio-header">
+      <div class="bio-brand-wrap">
+        <a href="./index.html" class="brand"><span class="brand-word"><span class="brand-ba">Ba</span><span class="brand-bee">Bee</span></span></a>
+        <span class="bio-text">Tag</span>
+      </div>
+      <a href="./index.html" class="home-icon-btn" title="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="bio-main">
+    <div class="bio-head">
+      <h1 id="tagTitle">#Tag</h1>
+      <p id="tagCount"></p>
+    </div>
+    <div id="tagGallery" class="bio-gallery"></div>
+  </main>
+
+  <div id="downloadModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <button class="modal-close" data-close="downloadModal">&times;</button>
+      <h3>Unlocking Download...</h3>
+      <div class="ad-slot ad-banner" id="adSlot1"></div>
+      <div class="ad-slot ad-rect" id="adSlot2"></div>
+      <p class="countdown-text" id="countdownText">Please wait 5 seconds...</p>
+      <button id="unlockDownloadBtn" class="btn btn-primary" disabled>Download Now</button>
+    </div>
+  </div>
+
+  <footer class="bio-footer">
+    <span>© 2026 BaBee. All rights reserved.</span>
+    <span class="bio-footer-tag">Visuals, distilled.</span>
+  </footer>
+
+  <script src="./js/tag.js?v=1"></script>
+</body>
+</html>

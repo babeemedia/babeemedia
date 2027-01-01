@@ -216,7 +216,7 @@ function buildBioPageHtml(b) {
 
       <div class="bio-gallery-head">
         <h2>Gallery</h2>
-        <p>${tags}</p>
+        <p>${(b.hashtags || []).map(t => `<a class="tag-link" href="../tag.html?tag=${encodeURIComponent(t.replace(/^#/, ""))}">${t}</a>`).join(" ")}</p>
       </div>
       <div id="bioGallery" class="bio-gallery"></div>
     </article>
