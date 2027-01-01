@@ -328,7 +328,7 @@ async function updateSitemap() {
   let content = xml ? xml.content : `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>`;
 
   for (const b of bios) {
-    const url = `https://babee.cc.cd/bio/${b.slug}.html`;
+    const url = `https://www.babee.cc.cd/bio/${b.slug}.html`;
     if (!content.includes(url)) {
       content = content.replace("</urlset>", `  <url><loc>${url}</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>\n</urlset>`);
     }
