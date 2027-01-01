@@ -23,27 +23,34 @@ let searchQuery = "";
 
 const gridEl = document.getElementById("imageGrid");
 const searchInput = document.getElementById("searchInput");
-const personalizeBtn = document.getElementById("personalizeBtn");
-const prefSummary = null;
+const personalizeBtn = document.getElementById("personalizeBtn") || {
+  classList: { add(){}, remove(){}, toggle(){} },
+  addEventListener(){},
+  style: {}
+};
+const prefSummary = { textContent: "" };
 const changePrefBtn = personalizeBtn;
 
-const builderModal = document.getElementById("builderModal");
-const builderStepLabel = document.getElementById("builderStepLabel"); // optional
-const builderCloseBtn = document.getElementById("builderCloseBtn");
+const builderModal = document.getElementById("builderModal") || {
+  classList: { add(){}, remove(){}, toggle(){} },
+  querySelector(){ return null; }
+};
+const builderStepLabel = document.getElementById("builderStepLabel") || null; // optional
+const builderCloseBtn = document.getElementById("builderCloseBtn") || null;
 
 const stepAge = document.getElementById("stepAge");
 const stepGender = document.getElementById("stepGender");
 const stepTags = document.getElementById("stepTags");
 
-const ageInput = document.getElementById("ageInput");
-const ageNextBtn = document.getElementById("ageNextBtn");
-const genderGrid = document.getElementById("genderGrid");
-const genderNextBtn = document.getElementById("genderNextBtn");
+const ageInput = document.getElementById("ageInput") || null;
+const ageNextBtn = document.getElementById("ageNextBtn") || null;
+const genderGrid = document.getElementById("genderGrid") || null;
+const genderNextBtn = document.getElementById("genderNextBtn") || null;
 const builderTags = null;
-const categoryRow1 = document.getElementById("categoryRow1");
-const categoryRow2 = document.getElementById("categoryRow2");
-const builderTagHint = document.getElementById("builderTagHint");
-const tagsFinishBtn = document.getElementById("tagsFinishBtn");
+const categoryRow1 = document.getElementById("categoryRow1") || null;
+const categoryRow2 = document.getElementById("categoryRow2") || null;
+const builderTagHint = document.getElementById("builderTagHint") || null;
+const tagsFinishBtn = document.getElementById("tagsFinishBtn") || null;
 
 const detailModal = document.getElementById("detailModal");
 const detailImg = document.getElementById("detailImg");
@@ -175,7 +182,7 @@ function finishBuilder() {
 
 function updatePrefBar() {
   if (!personalizeBtn) return;
-  personalizeBtn.classList.remove("hidden");
+  if (personalizeBtn) personalizeBtn.classList.remove("hidden");
 }
 
 // Builder events
@@ -225,7 +232,7 @@ builderCloseBtn.addEventListener("click", () => {
   finishBuilder();
 });
 
-changePrefBtn.addEventListener("click", openBuilder);
+if (changePrefBtn) changePrefBtn.addEventListener("click", openBuilder);
 
 // --- Feed Filtering & Rendering ---
 function getFilteredImages() {
