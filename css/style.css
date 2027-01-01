@@ -1069,3 +1069,35 @@ img {
   column-span: all;
 }
 .scroll-sentinel.done { opacity: 0.6; }
+
+/* Tag card above search results */
+.search-tag-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.search-tag-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.search-tag-link:hover { text-decoration: underline; }
+.search-tag-clear {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.search-tag-clear:hover { color: #fff; }

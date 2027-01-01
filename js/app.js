@@ -345,8 +345,33 @@ function updateSentinel() {
   }
 }
 
+function renderTagCard() {
+  // পুরনো কার্ড সরাও
+  const old = document.getElementById("searchTagCard");
+  if (old) old.remove();
+
+  const q = searchQuery.trim();
+  if (!q) return;
+
+  const tagRaw = q.replace(/^#/, "");
+  const card = document.createElement("div");
+  card.id = "searchTagCard";
+  card.className = "search-tag-card";
+  card.innerHTML = `
+    <a class="search-tag-link" href="./tag.html?tag=${encodeURIComponent(tagRaw)}">#${tagRaw} Tags</a>
+    <button type="button" class="search-tag-clear" aria-label="Clear">&times;</button>
+  `;
+  card.querySelector(".search-tag-clear").addEventListener("click", () => {
+    searchInput.value = "";
+    searchQuery = "";
+    renderGrid(true);
+  });
+  gridEl.parentNode.insertBefore(card, gridEl);
+}
+
 function renderGrid(reset = true) {
   if (reset) {
+    renderTagCard();
     // shuffle only when no search/tags
     feedList = getFilteredImages();
     if (!searchQuery && !(userPrefs.hashtags || []).length) {
