@@ -1089,19 +1089,6 @@ img {
   font-weight: 700;
 }
 .search-tag-link:hover { text-decoration: underline; }
-.search-tag-clear {
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--muted);
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  font-size: 1rem;
-  line-height: 1;
-  cursor: pointer;
-}
-.search-tag-clear:hover { color: #fff; }
-
 /* Fix detail sheet image border gap */
 .detail-top-half .detail-img-wrap {
   border-radius: 0;
@@ -1156,20 +1143,6 @@ img {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.search-tag-clear {
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--muted);
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  font-size: 1rem;
-  line-height: 1;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-.search-tag-clear:hover { color: #fff; }
-
 /* Pinterest-style tag card with 3-thumb collage + count */
 .search-tag-card {
   display: flex;
@@ -1237,16 +1210,39 @@ img {
   color: var(--muted);
 }
 
-.search-tag-clear {
+
+.home-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface-2);
-  color: var(--muted);
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  font-size: 1.05rem;
-  line-height: 1;
-  cursor: pointer;
+  color: var(--text);
+  text-decoration: none;
   flex-shrink: 0;
 }
-.search-tag-clear:hover { color: #fff; }
+.home-icon-btn svg { width: 17px; height: 17px; }
+.home-icon-btn:hover { border-color: rgba(200, 212, 226, 0.45); color: #fff; }
+
+/* Prevent long-press download/save on images */
+img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.view-image-wrap img,
+.view-related-tile img,
+.bio-gallery-tile img,
+.photo-tile img,
+.related-tile img,
+.detail-img-wrap img {
+  pointer-events: auto;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}

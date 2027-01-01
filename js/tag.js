@@ -9,41 +9,8 @@ function normalize(s) {
   return String(s || "").toLowerCase().replace(/^#/, "").replace(/[-_\s.]+/g, "");
 }
 
-function openDetailModal(img, allMatched) {
-  const modal = document.getElementById("detailModal");
-  if (!modal) return;
-
-  document.getElementById("detailImg").src = img.imgUrl;
-  document.getElementById("detailImg").alt = img.title || "";
-  document.getElementById("detailTitle").textContent = img.title || "";
-  document.getElementById("detailSource").textContent = img.sourceName ? `© ${img.sourceName}` : "Collected";
-
-  const relatedGrid = document.getElementById("relatedGrid");
-  if (relatedGrid) {
-    const others = (allMatched || []).filter(x => x.id !== img.id).slice(0, 12);
-    if (!others.length) {
-      relatedGrid.innerHTML = `<div class="related-empty">No related images.</div>`;
-    } else {
-      relatedGrid.innerHTML = "";
-      others.forEach(rel => {
-        const tile = document.createElement("div");
-        tile.className = "related-tile";
-        tile.innerHTML = `<img src="${rel.imgUrl}" alt="${rel.title}" loading="lazy" />`;
-        tile.addEventListener("click", () => openDetailModal(rel, allMatched));
-        relatedGrid.appendChild(tile);
-      });
-    }
-  }
-
-  const dlBtn = modal.querySelector(".detail-dl-btn");
-  if (dlBtn) dlBtn.onclick = () => {
-    modal.classList.add("hidden");
-    openDownloadModal(img.imgUrl);
-  };
-
-  modal.classList.remove("hidden");
-  const bottomHalf = modal.querySelector(".detail-bottom-half");
-  if (bottomHalf) bottomHalf.scrollTop = 0;
+function openDetailModal(img) {
+  window.location.href = "../view.html?id=" + encodeURIComponent(img.id);
 }
 
 function openDownloadModal(url) {
@@ -152,3 +119,17 @@ document.addEventListener("click", (e) => {
     if (modal) modal.classList.add("hidden");
   }
 });
+
+// Block long-press context menu on images
+document.addEventListener("contextmenu", (e) => {
+  if (e.target && e.target.tagName === "IMG") {
+    e.preventDefault();
+    return false;
+  }
+});
+document.addEventListener("dragstart", (e) => {
+  if (e.target && e.target.tagName === "IMG") {
+    e.preventDefault();
+  }
+});
+document.querySelectorAll("img").forEach(img => img.setAttribute("draggable", "false"));

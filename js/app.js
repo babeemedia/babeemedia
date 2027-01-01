@@ -425,43 +425,7 @@ function setupInfiniteScroll() {
 }
 
 function openDetailModal(img) {
-  activeDetailImg = img;
-  detailImg.src = img.imgUrl;
-  detailImg.alt = img.title;
-  detailTitle.textContent = img.title;
-
-  // ছোট Source title-এর নিচে (না থাকলে auto Collected)
-  const sourceLabel = (img.sourceName && img.sourceName.trim()) ? `© ${img.sourceName.trim()}` : "Collected";
-  if (detailSourceSmall) detailSourceSmall.textContent = sourceLabel;
-
-  // Hashtags UI-তে দেখাবে না (behind the screen)
-  if (detailTags) {
-    detailTags.innerHTML = (img.hashtags || []).map(t => `<span>${t}</span>`).join("");
-    detailTags.classList.add("hidden");
-  }
-
-  // Related images
-  const tags = (img.hashtags || []).map(t => t.toLowerCase());
-  const sameTag = images.filter(x => x.id !== img.id && (x.hashtags || []).some(t => tags.includes(t.toLowerCase())));
-  const rest = images.filter(x => x.id !== img.id && !sameTag.includes(x));
-  const related = [...sameTag, ...rest].slice(0, 8);
-
-  relatedGrid.innerHTML = "";
-  if (!related.length) {
-    relatedGrid.innerHTML = `<div class="related-empty">No related images yet.</div>`;
-  } else {
-    related.forEach(rel => {
-      const tile = document.createElement("div");
-      tile.className = "related-tile";
-      tile.innerHTML = `<img src="${rel.imgUrl}" alt="${rel.title}" loading="lazy" />`;
-      tile.addEventListener("click", () => openDetailModal(rel));
-      relatedGrid.appendChild(tile);
-    });
-  }
-
-  detailModal.classList.remove("hidden");
-  const bottomHalf = detailModal.querySelector(".detail-bottom-half");
-  if (bottomHalf) bottomHalf.scrollTop = 0;
+  window.location.href = "./view.html?id=" + encodeURIComponent(img.id);
 }
 
 detailCreditBtn.addEventListener("click", () => {
@@ -673,3 +637,17 @@ document.querySelectorAll("img").forEach((img) => {
   // Builder survey auto-open disabled — user can open via "Personalize" button
   if (personalizeBtn) personalizeBtn.classList.remove("hidden");
 })();
+
+// Block long-press context menu on images
+document.addEventListener("contextmenu", (e) => {
+  if (e.target && e.target.tagName === "IMG") {
+    e.preventDefault();
+    return false;
+  }
+});
+document.addEventListener("dragstart", (e) => {
+  if (e.target && e.target.tagName === "IMG") {
+    e.preventDefault();
+  }
+});
+document.querySelectorAll("img").forEach(img => img.setAttribute("draggable", "false"));
