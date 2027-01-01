@@ -1358,3 +1358,38 @@ h1, h2, h3 { letter-spacing: -0.02em; }
   h1 { font-size: 1.35rem; }
   .card-title { font-size: 0.92rem; }
 }
+
+/* ===== FINAL PRODUCTION POLISH ===== */
+html { scroll-behavior: smooth; }
+
+/* Focus ring for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid rgba(200, 212, 226, 0.6);
+  outline-offset: 2px;
+}
+
+/* Smooth hover on all interactive elements */
+a, button { transition: color .15s ease, border-color .15s ease, background .15s ease; }
+
+/* Consistent page spacing */
+.legal-main, .bio-main, .view-main, .container {
+  padding-top: 20px;
+}
+
+/* Better text rendering */
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Avoid layout shift when images load */
+.photo-tile, .bio-card-photo, .view-related-tile, .bio-gallery-tile {
+  background: var(--surface-2);
+}
+
+/* Nicer scrollbar (desktop) */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #2a2f38; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #3a404c; }
