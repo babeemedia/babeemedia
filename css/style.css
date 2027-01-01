@@ -988,3 +988,43 @@ img {
 }
 .bio-nav-icon svg { width: 16px; height: 16px; }
 .bio-nav-icon:hover { border-color: rgba(200, 212, 226, 0.45); color: #fff; }
+
+/* Smooth image load: skeleton shimmer + fade-in */
+.photo-tile .tile-skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    #1f232b 20%,
+    #2a303b 40%,
+    #1f232b 60%
+  );
+  background-size: 200% 100%;
+  animation: babeeShimmer 1.3s ease-in-out infinite;
+  z-index: 1;
+}
+.photo-tile img {
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.25s ease;
+  position: relative;
+  z-index: 2;
+}
+.photo-tile.loaded img {
+  opacity: 1;
+}
+.photo-tile.loaded .tile-skeleton {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.photo-tile.img-error img {
+  opacity: 0.35;
+}
+.photo-tile:not(.loading) .tile-skeleton {
+  display: none;
+}
+
+@keyframes babeeShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

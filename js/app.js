@@ -291,9 +291,10 @@ function renderGrid() {
 
   list.forEach(img => {
     const tile = document.createElement("div");
-    tile.className = "photo-tile";
+    tile.className = "photo-tile loading";
 
     tile.innerHTML = `
+      <div class="tile-skeleton"></div>
       <img src="${img.imgUrl}" alt="${img.title}" loading="lazy" />
       <button class="float-dl-btn" title="Download">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -305,8 +306,21 @@ function renderGrid() {
       </button>
     `;
 
-    tile.querySelector("img").addEventListener("click", () => openDetailModal(img));
+    const imgEl = tile.querySelector("img");
+    imgEl.addEventListener("load", () => {
+      tile.classList.remove("loading");
+      tile.classList.add("loaded");
+    });
+    imgEl.addEventListener("error", () => {
+      tile.classList.remove("loading");
+      tile.classList.add("loaded", "img-error");
+    });
+    if (imgEl.complete) {
+      tile.classList.remove("loading");
+      tile.classList.add("loaded");
+    }
 
+    imgEl.addEventListener("click", () => openDetailModal(img));
     tile.querySelector(".float-dl-btn").addEventListener("click", (e) => {
       e.stopPropagation();
       openDownloadModal(img);
