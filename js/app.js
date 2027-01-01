@@ -346,7 +346,6 @@ function updateSentinel() {
 }
 
 function renderTagCard() {
-  // পুরনো কার্ড সরাও
   const old = document.getElementById("searchTagCard");
   if (old) old.remove();
 
@@ -354,11 +353,23 @@ function renderTagCard() {
   if (!q) return;
 
   const tagRaw = q.replace(/^#/, "");
+  const normTag = tagRaw.toLowerCase().replace(/[-_\s.]+/g, "");
+
+  const matched = (images || []).filter(img =>
+    (img.hashtags || []).some(t => t.toLowerCase().replace(/^#/, "").replace(/[-_\s.]+/g, "") === normTag)
+  );
+  const thumb = matched.length
+    ? matched[Math.floor(Math.random() * matched.length)].imgUrl
+    : "";
+
   const card = document.createElement("div");
   card.id = "searchTagCard";
   card.className = "search-tag-card";
   card.innerHTML = `
-    <a class="search-tag-link" href="./tag.html?tag=${encodeURIComponent(tagRaw)}">#${tagRaw} Tags</a>
+    <a class="search-tag-link" href="./tag.html?tag=${encodeURIComponent(tagRaw)}">
+      ${thumb ? `<img class="search-tag-thumb" src="${thumb}" alt="${tagRaw}" />` : ""}
+      <span>#${tagRaw} Tags</span>
+    </a>
     <button type="button" class="search-tag-clear" aria-label="Clear">&times;</button>
   `;
   card.querySelector(".search-tag-clear").addEventListener("click", () => {
