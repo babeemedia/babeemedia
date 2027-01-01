@@ -50,9 +50,9 @@
 
   <script src="./js/tag.js?v=1"></script>
 
-  <!-- Detail / View Card -->
-  <div id="detailModal" class="modal-backdrop hidden">
-    <div class="detail-sheet">
+  <!-- Detail / View Card (full-bleed with related) -->
+  <div id="detailModal" class="modal-backdrop detail-backdrop hidden">
+    <div class="detail-sheet tag-detail-sheet">
       <div class="detail-top-half">
         <button id="detailModalClose" class="modal-close sheet-close" aria-label="Close">&times;</button>
         <div class="detail-img-wrap">
@@ -66,6 +66,14 @@
           <button class="btn btn-primary btn-sm detail-dl-btn">Download</button>
         </div>
       </div>
+
+      <div class="detail-bottom-half">
+        <div class="related-head"><span>Related images</span></div>
+        <div id="relatedGrid" class="related-grid"></div>
+      </div>
+    </div>
+  </div>
+  </div>
     </div>
   </div>
 
