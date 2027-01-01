@@ -358,17 +358,31 @@ function renderTagCard() {
   const matched = (images || []).filter(img =>
     (img.hashtags || []).some(t => t.toLowerCase().replace(/^#/, "").replace(/[-_\s.]+/g, "") === normTag)
   );
-  const thumb = matched.length
-    ? matched[Math.floor(Math.random() * matched.length)].imgUrl
-    : "";
+
+  // Pick up to 3 random distinct thumbs for collage
+  const shuffled = [...matched].sort(() => Math.random() - 0.5);
+  const thumbs = shuffled.slice(0, 3).map(x => x.imgUrl);
+
+  const collageHtml = thumbs.length
+    ? `<div class="tag-collage">
+         ${thumbs.map((src, i) => `<img class="tag-collage-img tag-collage-${i}" src="${src}" alt="${tagRaw}" />`).join("")}
+       </div>`
+    : `<div class="tag-collage tag-collage-empty"></div>`;
+
+  const countText = matched.length
+    ? `${matched.length} photo${matched.length === 1 ? "" : "s"}`
+    : "No photos";
 
   const card = document.createElement("div");
   card.id = "searchTagCard";
   card.className = "search-tag-card";
   card.innerHTML = `
     <a class="search-tag-link" href="./tag.html?tag=${encodeURIComponent(tagRaw)}">
-      ${thumb ? `<img class="search-tag-thumb" src="${thumb}" alt="${tagRaw}" />` : ""}
-      <span>#${tagRaw} Tags</span>
+      ${collageHtml}
+      <div class="tag-meta">
+        <span class="tag-name">#${tagRaw} Tags</span>
+        <span class="tag-count">${countText}</span>
+      </div>
     </a>
     <button type="button" class="search-tag-clear" aria-label="Clear">&times;</button>
   `;

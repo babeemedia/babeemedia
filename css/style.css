@@ -1169,3 +1169,84 @@ img {
   flex-shrink: 0;
 }
 .search-tag-clear:hover { color: #fff; }
+
+/* Pinterest-style tag card with 3-thumb collage + count */
+.search-tag-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.search-tag-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+  text-decoration: none;
+  min-width: 0;
+  flex: 1;
+}
+.tag-collage {
+  position: relative;
+  width: 68px;
+  height: 56px;
+  flex-shrink: 0;
+}
+.tag-collage-img {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid var(--surface);
+  background: var(--surface-2);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+.tag-collage-0 { left: 0; top: 6px; z-index: 1; }
+.tag-collage-1 { left: 12px; top: 2px; z-index: 2; }
+.tag-collage-2 { left: 24px; top: 8px; z-index: 3; }
+.tag-collage-empty {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px dashed var(--border);
+  background: var(--surface-2);
+}
+
+.tag-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.tag-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tag-count {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.search-tag-clear {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.search-tag-clear:hover { color: #fff; }
