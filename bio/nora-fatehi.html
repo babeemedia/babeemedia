@@ -126,10 +126,18 @@
           const tile = document.createElement("div");
           tile.className = "bio-gallery-tile";
           tile.innerHTML = '<img src="' + img.imgUrl + '" alt="' + img.title + '" loading="lazy" draggable="false" /><button class="bio-dl-btn">Download</button>';
-          tile.querySelector(".bio-dl-btn").addEventListener("click", () => openDownloadModal(img.imgUrl));
+          tile.querySelector(".bio-dl-btn").addEventListener("click", (e) => { e.stopPropagation(); openDownloadModal(img.imgUrl); });
+          tile.querySelector("img").addEventListener("click", () => { window.location.href = "../view.html?id=" + encodeURIComponent(img.id); });
           gallery.appendChild(tile);
         });
       });
+
+    document.addEventListener("contextmenu", (e) => {
+      if (e.target && e.target.tagName === "IMG") e.preventDefault();
+    });
+    document.addEventListener("dragstart", (e) => {
+      if (e.target && e.target.tagName === "IMG") e.preventDefault();
+    });
   </script>
 </body>
 </html>
