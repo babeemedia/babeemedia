@@ -1028,3 +1028,44 @@ img {
   0%   { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+/* Search suggestions dropdown */
+.search-wrap { position: relative; }
+.search-suggest {
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(100% + 6px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px;
+  z-index: 40;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+.search-suggest.hidden { display: none; }
+.suggest-item {
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #e8eaed;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.suggest-item:hover { background: var(--surface-2); }
+
+/* Infinite scroll sentinel */
+.scroll-sentinel {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.78rem;
+  padding: 22px 10px 40px;
+  column-span: all;
+}
+.scroll-sentinel.done { opacity: 0.6; }

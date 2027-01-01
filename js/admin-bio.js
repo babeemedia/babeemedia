@@ -302,7 +302,7 @@ function buildBioPageHtml(b) {
             h.includes(nameNorm) || nameNorm.includes(h) ||
             h.includes(slugNorm) || slugNorm.includes(h)
           );
-        }).slice(0, 7);
+        }).slice(0, 12);
         const gallery = document.getElementById("bioGallery");
         if (!matched.length) {
           gallery.innerHTML = "<p class='bio-gallery-empty'>No images yet.</p>";

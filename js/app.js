@@ -20,9 +20,19 @@ let userPrefs = JSON.parse(localStorage.getItem(USER_PREFS_KEY) || "null") || {
   hashtags: []
 };
 let searchQuery = "";
+let feedOffset = 0;
+let feedList = [];
+const FEED_PAGE_SIZE = 12;
 
 const gridEl = document.getElementById("imageGrid");
 const searchInput = document.getElementById("searchInput");
+const searchSuggest = document.getElementById("searchSuggest") || (() => {
+  const el = document.createElement("div");
+  el.id = "searchSuggest";
+  el.className = "search-suggest hidden";
+  if (searchInput && searchInput.parentNode) searchInput.parentNode.appendChild(el);
+  return el;
+})();
 const personalizeBtn = document.getElementById("personalizeBtn") || {
   classList: { add(){}, remove(){}, toggle(){} },
   addEventListener(){},
@@ -266,11 +276,6 @@ function getFilteredImages() {
     if (matched.length) list = matched;
   }
 
-  // সার্চ না থাকলে প্রতি রিফ্রেশে র‍্যান্ডম ১০–১২টি
-  if (!q && !selectedTags.length) {
-    list = shuffleArray(list).slice(0, 12);
-  }
-
   return list;
 }
 
@@ -293,54 +298,87 @@ async function fetchImagesFromGitHub() {
   }
 }
 
-function renderGrid() {
-  const list = getFilteredImages();
-  gridEl.innerHTML = "";
+function createPhotoTile(img) {
+  const tile = document.createElement("div");
+  tile.className = "photo-tile loading";
+  tile.innerHTML = `
+    <div class="tile-skeleton"></div>
+    <img src="${img.imgUrl}" alt="${img.title}" loading="lazy" />
+    <button class="float-dl-btn" title="Download">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M12 3v12"></path>
+        <path d="m7 10 5 5 5-5"></path>
+        <path d="M5 21h14"></path>
+      </svg>
+      Download
+    </button>
+  `;
+  const imgEl = tile.querySelector("img");
+  imgEl.addEventListener("load", () => { tile.classList.remove("loading"); tile.classList.add("loaded"); });
+  imgEl.addEventListener("error", () => { tile.classList.remove("loading"); tile.classList.add("loaded", "img-error"); });
+  if (imgEl.complete) { tile.classList.remove("loading"); tile.classList.add("loaded"); }
+  imgEl.addEventListener("click", () => openDetailModal(img));
+  tile.querySelector(".float-dl-btn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    openDownloadModal(img);
+  });
+  return tile;
+}
 
-  if (!list.length) {
+function appendNextBatch() {
+  if (feedOffset >= feedList.length) return;
+  const batch = feedList.slice(feedOffset, feedOffset + FEED_PAGE_SIZE);
+  feedOffset += batch.length;
+  batch.forEach(img => gridEl.appendChild(createPhotoTile(img)));
+  updateSentinel();
+}
+
+function updateSentinel() {
+  const sentinel = document.getElementById("scrollSentinel");
+  if (!sentinel) return;
+  if (feedOffset >= feedList.length) {
+    sentinel.textContent = feedList.length ? "You've reached the end." : "";
+    sentinel.classList.add("done");
+  } else {
+    sentinel.textContent = "Loading more...";
+    sentinel.classList.remove("done");
+  }
+}
+
+function renderGrid(reset = true) {
+  if (reset) {
+    // shuffle only when no search/tags
+    feedList = getFilteredImages();
+    if (!searchQuery && !(userPrefs.hashtags || []).length) {
+      feedList = shuffleArray(feedList);
+    }
+    feedOffset = 0;
+    gridEl.innerHTML = "";
+  }
+
+  if (!feedList.length) {
     gridEl.innerHTML = `<div class="feed-empty">No images yet. Check back soon.</div>`;
+    updateSentinel();
     return;
   }
 
-  list.forEach(img => {
-    const tile = document.createElement("div");
-    tile.className = "photo-tile loading";
+  appendNextBatch();
+}
 
-    tile.innerHTML = `
-      <div class="tile-skeleton"></div>
-      <img src="${img.imgUrl}" alt="${img.title}" loading="lazy" />
-      <button class="float-dl-btn" title="Download">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M12 3v12"></path>
-          <path d="m7 10 5 5 5-5"></path>
-          <path d="M5 21h14"></path>
-        </svg>
-        Download
-      </button>
-    `;
-
-    const imgEl = tile.querySelector("img");
-    imgEl.addEventListener("load", () => {
-      tile.classList.remove("loading");
-      tile.classList.add("loaded");
-    });
-    imgEl.addEventListener("error", () => {
-      tile.classList.remove("loading");
-      tile.classList.add("loaded", "img-error");
-    });
-    if (imgEl.complete) {
-      tile.classList.remove("loading");
-      tile.classList.add("loaded");
+function setupInfiniteScroll() {
+  let sentinel = document.getElementById("scrollSentinel");
+  if (!sentinel) {
+    sentinel = document.createElement("div");
+    sentinel.id = "scrollSentinel";
+    sentinel.className = "scroll-sentinel";
+    gridEl.parentNode.appendChild(sentinel);
+  }
+  const observer = new IntersectionObserver((entries) => {
+    if (entries.some(e => e.isIntersecting)) {
+      if (feedOffset < feedList.length) appendNextBatch();
     }
-
-    imgEl.addEventListener("click", () => openDetailModal(img));
-    tile.querySelector(".float-dl-btn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      openDownloadModal(img);
-    });
-
-    gridEl.appendChild(tile);
-  });
+  }, { rootMargin: "300px" });
+  observer.observe(sentinel);
 }
 
 function openDetailModal(img) {
@@ -517,9 +555,49 @@ document.querySelectorAll("[data-close]").forEach(btn => {
   });
 });
 
+function showSearchSuggestions(q) {
+  if (!q) { searchSuggest.classList.add("hidden"); searchSuggest.innerHTML = ""; return; }
+  const lower = q.toLowerCase();
+  const seen = new Set();
+  const items = [];
+  images.forEach(img => {
+    const title = img.title || "";
+    if (title.toLowerCase().includes(lower) && !seen.has(title)) {
+      seen.add(title); items.push({ type: "title", text: title });
+    }
+    (img.hashtags || []).forEach(t => {
+      if (t.toLowerCase().includes(lower) && !seen.has(t)) {
+        seen.add(t); items.push({ type: "tag", text: t });
+      }
+    });
+  });
+  const top = items.slice(0, 8);
+  if (!top.length) { searchSuggest.classList.add("hidden"); return; }
+  searchSuggest.innerHTML = top.map(it =>
+    `<button type="button" class="suggest-item" data-value="${it.text}">${it.text}</button>`
+  ).join("");
+  searchSuggest.classList.remove("hidden");
+  searchSuggest.querySelectorAll(".suggest-item").forEach(btn => {
+    btn.addEventListener("click", () => {
+      searchInput.value = btn.dataset.value;
+      searchQuery = btn.dataset.value;
+      searchSuggest.classList.add("hidden");
+      renderGrid(true);
+    });
+  });
+}
+
 searchInput.addEventListener("input", (e) => {
   searchQuery = e.target.value;
-  renderGrid();
+  showSearchSuggestions(searchQuery);
+  renderGrid(true);
+});
+
+searchInput.addEventListener("blur", () => {
+  setTimeout(() => searchSuggest.classList.add("hidden"), 150);
+});
+searchInput.addEventListener("focus", () => {
+  if (searchQuery) showSearchSuggestions(searchQuery);
 });
 
 // Init
@@ -545,7 +623,8 @@ document.querySelectorAll("img").forEach((img) => {
 (async function startApp() {
   await fetchImagesFromGitHub();
   if (typeof updatePrefBar === "function") updatePrefBar();
-  renderGrid();
+  renderGrid(true);
+  setupInfiniteScroll();
   // Builder survey auto-open disabled — user can open via "Personalize" button
   if (personalizeBtn) personalizeBtn.classList.remove("hidden");
 })();
