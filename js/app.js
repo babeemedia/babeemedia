@@ -359,7 +359,6 @@ function renderTagCard() {
     (img.hashtags || []).some(t => t.toLowerCase().replace(/^#/, "").replace(/[-_\s.]+/g, "") === normTag)
   );
 
-  // Pick up to 3 random distinct thumbs for collage
   const shuffled = [...matched].sort(() => Math.random() - 0.5);
   const thumbs = shuffled.slice(0, 3).map(x => x.imgUrl);
 
@@ -384,13 +383,7 @@ function renderTagCard() {
         <span class="tag-count">${countText}</span>
       </div>
     </a>
-    <button type="button" class="search-tag-clear" aria-label="Clear">&times;</button>
   `;
-  card.querySelector(".search-tag-clear").addEventListener("click", () => {
-    searchInput.value = "";
-    searchQuery = "";
-    renderGrid(true);
-  });
   gridEl.parentNode.insertBefore(card, gridEl);
 }
 
