@@ -1,0 +1,24 @@
+/* Force 2-column Pinterest masonry */
+.masonry-grid,
+.feed-batch,
+.bio-gallery,
+.view-related-grid,
+.related-grid {
+  display: block !important;
+  column-count: 2 !important;
+  column-gap: 10px !important;
+  grid-template-columns: none !important;
+}
+@media (min-width: 700px) {
+  .masonry-grid, .feed-batch, .bio-gallery, .view-related-grid, .related-grid {
+    column-count: 2 !important;
+    column-gap: 12px !important;
+  }
+}
+@media (min-width: 980px) {
+  .masonry-grid, .feed-batch, .bio-gallery, .view-related-grid, .related-grid {
+    column-count: 2 !important;
+    column-gap: 14px !important;
+  }
+}
+.photo-tile { break-inside: avoid; margin-bottom: 10px; }
