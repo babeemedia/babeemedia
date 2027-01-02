@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medha Shankr HD Wallpapers, Photos & Bio — BaBee</title>
+  <meta name="description" content="Explore Medha Shankr's biography, filmography, and HD wallpapers on BaBee. Browse sunlit ethnic portraits, editorial looks, and career highlights." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../css/style.css?v=18" />
+  <link rel="stylesheet" href="../css/bio.css?v=7" />
+</head>
+<body class="bio-body">
+  <header class="site-header">
+    <div class="header-inner bio-header">
+      <div class="bio-brand-wrap">
+        <a href="../index.html" class="brand"><span class="brand-word"><span class="brand-ba">Ba</span><span class="brand-bee">Bee</span></span></a>
+        <span class="bio-text">Bio</span>
+      </div>
+      <div class="bio-header-actions">
+        <a href="../bio.html" class="bio-all-btn" title="All Bios">All</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="bio-main">
+    <article class="bio-profile">
+      <div class="bio-profile-head">
+        <img src="https://i.ibb.co/ZzMwxrpX/52193.jpg" alt="Medha Shankr" class="bio-profile-photo" draggable="false" />
+        <div>
+          <h1>Medha Shankr</h1>
+          <p class="bio-profile-tag">Indian actress & 12th Fail breakout star</p>
+          <ul class="bio-facts">
+            <li><strong>Born:</strong> September 1, 1997</li>
+            <li><strong>Occupation:</strong> Actress, Model</li>
+            <li><strong>Known for:</strong> 12th Fail, Shaadisthan, Dil Bekaar Dar, Do Deewane Seher Mein</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bio-profile-text">
+        <p>Medha Shankr is an Indian film and television actress born in Noida, Uttar Pradesh. She began her screen journey with independent and television projects, making her feature debut in 2019 with Shaadisthan before appearing in the series Dil Bekaar Dar.</p>
+        <p>She rose to nationwide prominence in 2023 with Vidhu Vinod Chopra's biographical drama 12th Fail, playing Shraddha Joshi opposite Vikrant Massey. The film's critical acclaim and box-office run turned her into an instant household name and earned her widespread recognition among audiences.</p>
+        <p>Following her breakout, Shankr has continued to build a versatile slate across Hindi cinema and streaming—taking on roles in projects such as Do Deewane Seher Mein, while also remaining a favorite for graceful ethnic and editorial fashion looks.</p>
+      </div>
+
+      <div class="bio-gallery-head">
+        <h2>Gallery</h2>
+        <p><a class="tag-link" href="../tag.html?tag=MedhaShankr">#MedhaShankr</a> <a class="tag-link" href="../tag.html?tag=12thFail">#12thFail</a> <a class="tag-link" href="../tag.html?tag=Bollywood">#Bollywood</a> <a class="tag-link" href="../tag.html?tag=IndianActress">#IndianActress</a> <a class="tag-link" href="../tag.html?tag=EthnicFashion">#EthnicFashion</a> <a class="tag-link" href="../tag.html?tag=EditorialLook">#EditorialLook</a></p>
+      </div>
+      <div id="bioGallery" class="bio-gallery"></div>
+    </article>
+  </main>
+
+  <!-- Download Modal -->
+  <div id="downloadModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <button class="modal-close" data-close="downloadModal">&times;</button>
+      <h3>Unlocking Download...</h3>
+      <div class="ad-slot ad-banner" id="adSlot1"><script>
+  atOptions = { 'key' : '3cec4bd4aa702105face9d9c4d0ad39e', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/3cec4bd4aa702105face9d9c4d0ad39e"></script></div>
+      <div class="ad-slot ad-rect" id="adSlot2"><script>
+  atOptions = { 'key' : 'fc2ab2b85c7b3d75517e9f869d34920b', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/fc2ab2b85c7b3d75517e9f869d34920b"></script></div>
+      <p class="countdown-text" id="countdownText">Please wait 10 seconds...</p>
+      <button id="unlockDownloadBtn" class="btn btn-primary" disabled>Download Now</button>
+    </div>
+  </div>
+
+  <footer class="bio-footer">
+    <span>© 2026 BaBee. All rights reserved.</span>
+    <span class="bio-footer-tag">Visuals, distilled.</span>
+  </footer>
+
+  <script>
+    let pendingUrl = "";
+    let countdownTimer = null;
+
+    function openDownloadModal(url) {
+      pendingUrl = url;
+      const modal = document.getElementById("downloadModal");
+      const btn = document.getElementById("unlockDownloadBtn");
+      const txt = document.getElementById("countdownText");
+      btn.disabled = true;
+      btn.textContent = "Download Now";
+      txt.textContent = "Please wait 10 seconds...";
+      modal.classList.remove("hidden");
+
+      let s = 10;
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        s--;
+        if (s > 0) txt.textContent = "Please wait " + s + " second" + (s > 1 ? "s" : "") + "...";
+        else {
+          clearInterval(countdownTimer);
+          txt.textContent = "Download unlocked!";
+          btn.disabled = false;
+        }
+      }, 1000);
+    }
+
+    document.getElementById("unlockDownloadBtn").addEventListener("click", async () => {
+      if (!pendingUrl) return;
+      try {
+        const res = await fetch(pendingUrl);
+        const blob = await res.blob();
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "babee-photo.jpg";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      } catch (err) {
+        window.open(pendingUrl, "_blank");
+      }
+      document.getElementById("downloadModal").classList.add("hidden");
+    });
+
+    document.querySelector("[data-close='downloadModal']").addEventListener("click", () => {
+      document.getElementById("downloadModal").classList.add("hidden");
+      clearInterval(countdownTimer);
+    });
+
+    fetch("https://raw.githubusercontent.com/babeemedia/babeemedia/main/data/images.json?t=" + Date.now(), { cache: "no-store" })
+      .then(r => r.json()).then(images => {
+        function norm(s) {
+          return String(s || "").toLowerCase().replace(/^#/, "").replace(/[-_s.]+/g, "");
+        }
+        const nameNorm = norm("Medha Shankr");
+        const slugNorm = norm("medha-shankr");
+
+        // শুধু বায়োর নামের সাথে মিলে থাকা হ্যাশট্যাগ (জেনেরিক #Bollywood ইত্যাদি বাদ)
+        const matched = (images || []).filter(img => {
+          const hashes = (img.hashtags || []).map(norm);
+          return hashes.some(h =>
+            h.includes(nameNorm) || nameNorm.includes(h) ||
+            h.includes(slugNorm) || slugNorm.includes(h)
+          );
+        }).slice(0, 12);
+        const gallery = document.getElementById("bioGallery");
+        if (!matched.length) {
+          gallery.innerHTML = "<p class='bio-gallery-empty'>No images yet.</p>";
+          return;
+        }
+        matched.forEach(img => {
+          const tile = document.createElement("div");
+          tile.className = "bio-gallery-tile";
+          tile.innerHTML = '<img src="' + img.imgUrl + '" alt="' + img.title + '" loading="lazy" draggable="false" />' +
+            '<button class="bio-dl-btn">Download</button>';
+          tile.querySelector(".bio-dl-btn").addEventListener("click", () => openDownloadModal(img.imgUrl));
+          gallery.appendChild(tile);
+        });
+      });
+  </script>
+</body>
+</html>
