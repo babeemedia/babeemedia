@@ -126,11 +126,11 @@ body::after {
 
 /* Masonry Pure Image Feed */
 .masonry-grid {
-  column-count: 2;
+  column-count: 2 !important;
   column-gap: 10px;
 }
 @media (min-width: 680px) {
-  .masonry-grid { column-count: 2; column-gap: 14px; }
+  .masonry-grid { column-count: 2 !important; column-gap: 14px; }
 }
 
 
@@ -853,7 +853,7 @@ img {
 /* Related images: show full image without cropping (Pinterest style) */
 .related-grid {
   display: block;
-  column-count: 2;
+  column-count: 2 !important;
   column-gap: 10px;
 }
 .related-tile {
@@ -1456,12 +1456,7 @@ body {
 }
 
 /* ===== Grid-based feed (stable order, no reflow) ===== */
-.masonry-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  align-items: start;
-}
+
 @media (min-width: 700px) {
   
 }
@@ -1522,7 +1517,7 @@ body {
 
 /* Masonry per batch — no crop, order stable */
 .masonry-grid {
-  column-count: 2;
+  column-count: 2 !important;
   column-gap: 10px;
 }
 
@@ -1646,15 +1641,57 @@ body {
 }
 
 /* FINAL: column masonry, 2 columns everywhere */
-.masonry-grid {
+
+@media (min-width: 700px) {
+  .masonry-grid { column-count: 2 !important; column-gap: 12px !important; }
+}
+@media (min-width: 980px) {
+  .masonry-grid { column-count: 2 !important; column-gap: 14px !important; }
+}
+
+/* ===== FINAL: always 3-column masonry ===== */
+.masonry-grid,
+.feed-batch {
+  column-count: 2 !important;
+  column-gap: 10px !important;
+}
+@media (min-width: 700px) {
+  .masonry-grid,
+  .feed-batch { column-count: 2 !important; column-gap: 12px !important; }
+}
+@media (min-width: 980px) {
+  .masonry-grid,
+  .feed-batch { column-count: 2 !important; column-gap: 14px !important; }
+}
+
+/* ===== FINAL: 2-column Pinterest-style masonry everywhere ===== */
+.masonry-grid,
+.feed-batch,
+.bio-gallery,
+.view-related-grid,
+.related-grid {
   display: block !important;
   column-count: 2 !important;
   column-gap: 10px !important;
   grid-template-columns: none !important;
 }
 @media (min-width: 700px) {
-  .masonry-grid { column-count: 2 !important; column-gap: 12px !important; }
+  .masonry-grid,
+  .feed-batch,
+  .bio-gallery,
+  .view-related-grid,
+  .related-grid {
+    column-count: 2 !important;
+    column-gap: 12px !important;
+  }
 }
 @media (min-width: 980px) {
-  .masonry-grid { column-count: 2 !important; column-gap: 14px !important; }
+  .masonry-grid,
+  .feed-batch,
+  .bio-gallery,
+  .view-related-grid,
+  .related-grid {
+    column-count: 2 !important;
+    column-gap: 14px !important;
+  }
 }
