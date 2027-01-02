@@ -382,32 +382,26 @@ function appendNextBatch() {
   const batch = feedList.slice(feedOffset, feedOffset + FEED_PAGE_SIZE);
   feedOffset += batch.length;
 
-  // ১) সব ১৫টি placeholder কার্ড আগে বসাও (অ্যাশ shimmer)
+  // নতুন ব্যাচের জন্য আলাদা কনটেইনার (order স্থির থাকবে)
+  const batchWrap = document.createElement("div");
+  batchWrap.className = "feed-batch masonry-grid";
+  gridEl.appendChild(batchWrap);
+
   const tiles = [];
   batch.forEach(img => {
     const tile = createPlaceholderCard(img);
-    gridEl.appendChild(tile);
+    batchWrap.appendChild(tile);
     tiles.push({ tile, img });
   });
 
-  // ২) ১৫টি ছবি প্যারালালে প্রিলোড করো
   const promises = tiles.map(({ tile, img }) => new Promise(resolve => {
     const probe = new Image();
-    probe.onload = () => {
-      revealTile(tile, img);
-      resolve();
-    };
-    probe.onerror = () => {
-      revealTile(tile, img);
-      resolve();
-    };
+    probe.onload = () => { revealTile(tile, img); resolve(); };
+    probe.onerror = () => { revealTile(tile, img); resolve(); };
     probe.src = img.imgUrl;
   }));
 
-  // ৩) সব ১৫টি শেষ হলে sentinel আপডেট
-  Promise.all(promises).then(() => {
-    updateSentinel();
-  });
+  Promise.all(promises).then(updateSentinel);
 }
 
 function updateSentinel() {
