@@ -1617,3 +1617,15 @@ body {
   object-fit: contain;
   display: block;
 }
+
+/* FINAL: always 2-column masonry */
+.masonry-grid {
+  column-count: 2 !important;
+  column-gap: 10px !important;
+}
+@media (min-width: 700px) {
+  .masonry-grid { column-count: 2 !important; column-gap: 12px !important; }
+}
+@media (min-width: 980px) {
+  .masonry-grid { column-count: 2 !important; column-gap: 14px !important; }
+}
