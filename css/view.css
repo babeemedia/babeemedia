@@ -115,7 +115,7 @@
 }
 .view-related-grid {
   display: block;
-  column-count: 2;
+  column-count: 2 !important;
   column-gap: 10px;
 }
 .view-related-tile {
@@ -135,7 +135,7 @@
   display: block;
 }
 @media (min-width: 700px) {
-  .view-related-grid { column-count: 3; }
+  .view-related-grid { column-count: 2 !important; }
 }
 .view-related .related-empty {
   text-align: center;
