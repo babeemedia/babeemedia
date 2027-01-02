@@ -278,3 +278,101 @@
   z-index: 999;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Admin header text (replaces pill badge) */
+.admin-text {
+  font-family: 'Syne', system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #9aa2af;
+  letter-spacing: 0.02em;
+}
+
+/* ===== Admin Header brand + text ===== */
+.admin-brand-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.admin-text {
+  font-family: 'Syne', system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #9aa2af;
+  letter-spacing: 0.02em;
+}
+
+/* ===== Encrypted Lock Screen ===== */
+.lock-panel {
+  max-width: 420px;
+  margin: 28px auto 0;
+  padding: 22px 20px 20px;
+  text-align: center;
+  background: rgba(24, 27, 32, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.5);
+}
+.lock-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.lock-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid rgba(176,190,206,0.28);
+  background: var(--surface-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #e8eaed;
+}
+.lock-icon svg { width: 20px; height: 20px; }
+.lock-head h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+.lock-head p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.lock-form {
+  display: flex;
+  gap: 8px;
+}
+.lock-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.85rem;
+  outline: none;
+}
+.lock-form input:focus { border-color: rgba(196, 208, 222, 0.48); }
+.lock-form .btn {
+  padding: 10px 14px;
+  flex-shrink: 0;
+  border-radius: 10px;
+}
+.lock-error {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: #f87171;
+}
+.lock-note {
+  margin: 12px 0 0;
+  font-size: 0.72rem;
+  color: #6f7885;
+  font-style: italic;
+}

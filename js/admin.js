@@ -382,3 +382,56 @@ exportJsonBtn.addEventListener("click", () => {
     await githubReadImages(true);
   }
 })();
+
+// ---- Admin lock screen logic ----
+(function initLockScreen() {
+  const lockScreen = document.getElementById("lockScreen");
+  const adminContent = document.getElementById("adminContent");
+  const lockKeyInput = document.getElementById("lockKeyInput");
+  const lockUnlockBtn = document.getElementById("lockUnlockBtn");
+  const lockError = document.getElementById("lockError");
+  const githubKeyInput = document.getElementById("githubKeyInput");
+
+  if (!lockScreen || !adminContent) return;
+
+  const stored = sessionStorage.getItem("babee_github_key") || "";
+  if (stored) {
+    lockScreen.classList.add("hidden");
+    adminContent.classList.remove("hidden");
+    if (githubKeyInput) githubKeyInput.value = stored;
+  }
+
+  async function validateKey(key) {
+    try {
+      const res = await fetch(
+        "https://api.github.com/repos/babeemedia/babeemedia/contents/data/images.json",
+        { headers: { Authorization: `Bearer ${key}`, Accept: "application/vnd.github+json" } }
+      );
+      return res.ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  if (lockUnlockBtn) {
+    lockUnlockBtn.addEventListener("click", async () => {
+      const key = lockKeyInput.value.trim();
+      lockError.classList.add("hidden");
+      if (!key) { lockError.textContent = "Please enter a key."; lockError.classList.remove("hidden"); return; }
+
+      lockUnlockBtn.disabled = true;
+      lockUnlockBtn.textContent = "Checking...";
+      const ok = await validateKey(key);
+      lockUnlockBtn.disabled = false;
+      lockUnlockBtn.textContent = "Unlock";
+
+      if (!ok) { lockError.textContent = "Invalid key. Please try again."; lockError.classList.remove("hidden"); return; }
+
+      sessionStorage.setItem("babee_github_key", key);
+      if (githubKeyInput) githubKeyInput.value = key;
+      lockScreen.classList.add("hidden");
+      adminContent.classList.remove("hidden");
+      window.dispatchEvent(new Event("babee-admin-unlocked"));
+    });
+  }
+})();
