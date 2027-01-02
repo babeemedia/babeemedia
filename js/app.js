@@ -22,7 +22,7 @@ let userPrefs = JSON.parse(localStorage.getItem(USER_PREFS_KEY) || "null") || {
 let searchQuery = "";
 let feedOffset = 0;
 let feedList = [];
-const FEED_PAGE_SIZE = 15;
+const FEED_PAGE_SIZE = 4;
 
 const gridEl = document.getElementById("imageGrid");
 const searchInput = document.getElementById("searchInput");
@@ -255,6 +255,33 @@ function shuffleArray(arr) {
   return a;
 }
 
+
+// ===== Categories mapping (for user feed) =====
+const CATEGORY_TAG_MAP = {
+  "Ladies": ["#actress", "#indianactress", "#bollywood", "#model", "#glamour"],
+  "Girls": ["#girl", "#fashion", "#photoshoot", "#model"],
+  "Women": ["#women", "#actress", "#indianactress"],
+  "Fashion": ["#fashion", "#style", "#saree", "#outfit", "#photoshoot"],
+  "Fitness": ["#fitness", "#workout", "#gym"],
+  "Cooking": ["#cooking", "#food", "#recipe"],
+  "Islamic": ["#islamic", "#islam", "#quran"],
+  "Hinduism": ["#hindu", "#hinduism", "#devotional"],
+  "Men": ["#men", "#actor", "#male", "#model"]
+};
+
+function getUserSelectedCategories() {
+  try {
+    return JSON.parse(localStorage.getItem("babee_user_categories") || "[]");
+  } catch (e) { return []; }
+}
+
+function getCategoryMatchTags() {
+  const cats = getUserSelectedCategories();
+  const tags = new Set();
+  cats.forEach(c => (CATEGORY_TAG_MAP[c] || []).forEach(t => tags.add(t.toLowerCase())));
+  return Array.from(tags);
+}
+
 function getFilteredImages() {
   const q = searchQuery.trim().toLowerCase().replace(/^#/, "");
   const selectedTags = (userPrefs.hashtags || []).map(t => t.toLowerCase());
@@ -272,6 +299,15 @@ function getFilteredImages() {
   if (selectedTags.length) {
     const matched = list.filter(img =>
       (img.hashtags || []).some(t => selectedTags.includes(t.toLowerCase()))
+    );
+    if (matched.length) list = matched;
+  }
+
+  // Category filter from user's saved categories
+  const catTags = getCategoryMatchTags();
+  if (catTags.length) {
+    const matched = list.filter(img =>
+      (img.hashtags || []).some(t => catTags.includes(t.toLowerCase()))
     );
     if (matched.length) list = matched;
   }
@@ -376,24 +412,23 @@ function revealTile(tile, img) {
   });
 }
 
+const FEED_BATCH_SIZE = 4; // 2 cards per line × 2 lines
+
 function appendNextBatch() {
   if (feedOffset >= feedList.length) return;
 
-  const batch = feedList.slice(feedOffset, feedOffset + FEED_PAGE_SIZE);
+  const batch = feedList.slice(feedOffset, feedOffset + FEED_BATCH_SIZE);
   feedOffset += batch.length;
 
-  // নতুন ব্যাচের জন্য আলাদা কনটেইনার (order স্থির থাকবে)
-  const batchWrap = document.createElement("div");
-  batchWrap.className = "feed-batch masonry-grid";
-  gridEl.appendChild(batchWrap);
-
+  // Placeholder cards (2 lines × 2 columns)
   const tiles = [];
   batch.forEach(img => {
     const tile = createPlaceholderCard(img);
-    batchWrap.appendChild(tile);
+    gridEl.appendChild(tile);
     tiles.push({ tile, img });
   });
 
+  // Preload this batch (4 images) in parallel
   const promises = tiles.map(({ tile, img }) => new Promise(resolve => {
     const probe = new Image();
     probe.onload = () => { revealTile(tile, img); resolve(); };
@@ -401,7 +436,13 @@ function appendNextBatch() {
     probe.src = img.imgUrl;
   }));
 
-  Promise.all(promises).then(updateSentinel);
+  // After this batch fully loads, load the next 4
+  Promise.all(promises).then(() => {
+    // small delay so user can see the completed batch
+    setTimeout(() => {
+      appendNextBatch();
+    }, 400);
+  });
 }
 
 function updateSentinel() {

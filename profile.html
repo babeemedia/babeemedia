@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — BaBee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./css/style.css?v=43" />
+  <link rel="stylesheet" href="./css/legal.css?v=4" />
+</head>
+<body class="legal-body">
+  <header class="site-header">
+    <div class="header-inner legal-header">
+      <a href="./index.html" class="brand"><span class="brand-word"><span class="brand-ba">Ba</span><span class="brand-bee">Bee</span></span></a>
+      <a href="./index.html" class="home-icon-btn" title="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <article class="legal-article">
+      <h1>My Profile</h1>
+
+      <section class="profile-avatar-section">
+        <div class="profile-avatar-wrap">
+          <img id="profileAvatar" src="./favicon.svg" alt="Profile" />
+          <button id="changeAvatarBtn" class="profile-avatar-btn">Change</button>
+        </div>
+        <div class="profile-avatar-info">
+          <h2>Profile picture</h2>
+          <p>Choose an image from BaBee's published photos.</p>
+        </div>
+      </section>
+
+      <section class="profile-feed-section">
+        <h2>My Feed</h2>
+        <p>Select categories to personalize your home feed.</p>
+        <a href="./categories.html" class="btn btn-primary">Go to Categories</a>
+        <div id="savedCats" class="saved-cats"></div>
+      </section>
+    </article>
+  </main>
+
+  <!-- Avatar modal -->
+  <div id="avatarModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <button class="modal-close" data-close="avatarModal">&times;</button>
+      <h3>Set profile picture</h3>
+      <p style="font-size:0.82rem;color:var(--muted);">Paste an image link from BaBee, or pick from gallery below.</p>
+      <input id="avatarUrlInput" type="url" placeholder="https://i.ibb.co/... (BaBee image link)" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);margin:10px 0;" />
+      <button id="saveAvatarUrlBtn" class="btn btn-primary" style="width:100%;">Save link</button>
+
+      <div class="avatar-gallery" id="avatarGallery"></div>
+    </div>
+  </div>
+
+  <footer class="legal-footer">
+    <span>© 2026 BaBee. All rights reserved.</span>
+    <span class="legal-footer-tag">Visuals, distilled.</span>
+  </footer>
+
+  <script>
+    const AVATAR_KEY = "babee_profile_avatar";
+    const CATS_KEY = "babee_user_categories";
+    const profileAvatar = document.getElementById("profileAvatar");
+    const avatarModal = document.getElementById("avatarModal");
+    const avatarGallery = document.getElementById("avatarGallery");
+    const avatarUrlInput = document.getElementById("avatarUrlInput");
+
+    const savedAvatar = localStorage.getItem(AVATAR_KEY);
+    if (savedAvatar) profileAvatar.src = savedAvatar;
+
+    document.getElementById("changeAvatarBtn").onclick = () => {
+      avatarModal.classList.remove("hidden");
+      loadAvatarGallery();
+    };
+
+    document.getElementById("saveAvatarUrlBtn").onclick = () => {
+      const url = avatarUrlInput.value.trim();
+      if (!url) return;
+      localStorage.setItem(AVATAR_KEY, url);
+      profileAvatar.src = url;
+      avatarModal.classList.add("hidden");
+    };
+
+    document.querySelector("[data-close='avatarModal']").onclick = () => {
+      avatarModal.classList.add("hidden");
+    };
+
+    async function loadAvatarGallery() {
+      try {
+        const res = await fetch("https://raw.githubusercontent.com/babeemedia/babeemedia/main/data/images.json?t=" + Date.now(), { cache: "no-store" });
+        const images = await res.json();
+        avatarGallery.innerHTML = "";
+        (images || []).slice(0, 24).forEach(img => {
+          const el = document.createElement("img");
+          el.src = img.imgUrl;
+          el.alt = img.title;
+          el.className = "avatar-gallery-item";
+          el.onclick = () => {
+            localStorage.setItem(AVATAR_KEY, img.imgUrl);
+            profileAvatar.src = img.imgUrl;
+            avatarModal.classList.add("hidden");
+          };
+          avatarGallery.appendChild(el);
+        });
+      } catch (e) {
+        avatarGallery.innerHTML = "<p>Could not load images.</p>";
+      }
+    }
+
+    function renderSavedCats() {
+      const cats = JSON.parse(localStorage.getItem(CATS_KEY) || "[]");
+      const el = document.getElementById("savedCats");
+      if (!cats.length) {
+        el.innerHTML = "<p style='color:var(--muted);font-size:0.82rem;'>No categories saved yet.</p>";
+        return;
+      }
+      el.innerHTML = cats.map(c => `<span class="saved-cat-chip">${c}</span>`).join("");
+    }
+
+    renderSavedCats();
+  </script>
+</body>
+</html>

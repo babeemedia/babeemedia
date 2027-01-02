@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categories — BaBee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./css/style.css?v=43" />
+  <link rel="stylesheet" href="./css/legal.css?v=4" />
+</head>
+<body class="legal-body">
+  <header class="site-header">
+    <div class="header-inner legal-header">
+      <a href="./index.html" class="brand"><span class="brand-word"><span class="brand-ba">Ba</span><span class="brand-bee">Bee</span></span></a>
+      <a href="./index.html" class="home-icon-btn" title="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <article class="legal-article">
+      <h1>Choose Your Categories</h1>
+      <p class="legal-lead">Tap categories to save for your personalized feed. You can change anytime.</p>
+
+      <div id="categoryList" class="category-grid"></div>
+
+      <div class="category-actions">
+        <button id="saveCategoriesBtn" class="btn btn-primary">Save for me</button>
+        <button id="clearCategoriesBtn" class="btn btn-ghost">Clear</button>
+      </div>
+      <p id="categoryStatus" class="category-status"></p>
+    </article>
+  </main>
+
+  <footer class="legal-footer">
+    <span>© 2026 BaBee. All rights reserved.</span>
+    <span class="legal-footer-tag">Visuals, distilled.</span>
+  </footer>
+
+  <script>
+    const CATEGORIES = [
+      "Ladies", "Girls", "Women", "Fashion", "Fitness",
+      "Cooking", "Islamic", "Hinduism", "Men"
+    ];
+    const STORAGE_KEY = "babee_user_categories";
+
+    const listEl = document.getElementById("categoryList");
+    const statusEl = document.getElementById("categoryStatus");
+
+    let selected = new Set();
+    try {
+      selected = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    } catch (e) {}
+
+    function render() {
+      listEl.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "category-chip" + (selected.has(cat) ? " selected" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          if (selected.has(cat)) selected.delete(cat);
+          else selected.add(cat);
+          render();
+        };
+        listEl.appendChild(btn);
+      });
+    }
+
+    document.getElementById("saveCategoriesBtn").onclick = () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(selected)));
+      statusEl.textContent = "Saved! Your feed will now show matching images.";
+      statusEl.className = "category-status success";
+    };
+
+    document.getElementById("clearCategoriesBtn").onclick = () => {
+      selected.clear();
+      localStorage.setItem(STORAGE_KEY, "[]");
+      render();
+      statusEl.textContent = "Cleared. Showing all images.";
+      statusEl.className = "category-status";
+    };
+
+    render();
+  </script>
+</body>
+</html>

@@ -124,25 +124,30 @@ img {
   padding: 14px 12px 48px;
 }
 
-/* ---------- Feed: 2-column Pinterest Masonry (single source of truth) ---------- */
+/* ---------- Feed: clean responsive Grid (like Bio page) ---------- */
 .masonry-grid {
-  display: block;
-  column-count: 2;
-  column-gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
 }
 .feed-batch {
-  display: block;
-  margin-bottom: 0;
+  display: contents;
 }
 @media (min-width: 700px) {
-  .masonry-grid { column-gap: 12px; }
+  .masonry-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+@media (min-width: 1100px) {
+  .masonry-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
 }
 
 .photo-tile {
   position: relative;
-  break-inside: avoid;
-  page-break-inside: avoid;
-  margin-bottom: 10px;
   border-radius: 14px;
   overflow: hidden;
   background: var(--surface-2);
@@ -150,18 +155,18 @@ img {
   border: 1px solid var(--border);
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
   display: block;
+  aspect-ratio: 4 / 5;
 }
 .photo-tile img {
   width: 100%;
-  height: auto;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
   display: block;
   transition: opacity .35s ease, transform .35s ease;
 }
 .photo-tile.loading {
   border: 1px solid rgba(176, 190, 206, 0.35);
   background: var(--surface-2);
-  min-height: 180px;
 }
 .photo-tile.loading .tile-skeleton {
   position: absolute;
@@ -190,7 +195,6 @@ img {
 }
 .photo-tile.loaded img { animation: babeeSoftIn .45s cubic-bezier(0.22, 1, 0.36, 1); }
 
-/* Download button floating on image */
 .float-dl-btn {
   position: absolute;
   right: 8px;
@@ -214,13 +218,11 @@ img {
 .photo-tile.loading .float-dl-btn { opacity: 0; pointer-events: none; }
 .photo-tile.loaded .float-dl-btn { opacity: 1; transition: opacity .25s ease; }
 
-/* Infinite scroll sentinel */
 .scroll-sentinel {
   text-align: center;
   color: var(--muted);
   font-size: 0.78rem;
   padding: 22px 10px 40px;
-  column-span: all;
 }
 .scroll-sentinel.done { opacity: 0.6; }
 
@@ -380,7 +382,7 @@ img {
   column-span: all;
 }
 
-/* ---------- Footer ---------- */
+/* ===== Footer (clean, BaBee only) ===== */
 .site-footer {
   margin-top: 26px;
   border-top: 1px solid var(--border-soft);
@@ -398,7 +400,6 @@ img {
   font-weight: 800;
   letter-spacing: -0.025em;
 }
-.footer-tagline { margin: 6px 0 0; font-size: 0.82rem; color: var(--muted); }
 .footer-cols {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -424,11 +425,36 @@ img {
   overflow-wrap: anywhere;
 }
 .footer-col a:hover { color: var(--white); }
+
+/* Contact row */
+.footer-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-soft);
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.footer-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: #e8eaed;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: border-color .15s ease, color .15s ease;
+}
+.footer-contact-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+.footer-contact-btn:hover { border-color: rgba(200, 212, 226, 0.45); color: #fff; }
 .footer-note {
-  display: block;
   font-size: 0.74rem;
   color: #6f7885;
-  margin-top: 2px;
   font-style: italic;
 }
 .footer-bottom {
