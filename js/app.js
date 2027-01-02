@@ -22,7 +22,7 @@ let userPrefs = JSON.parse(localStorage.getItem(USER_PREFS_KEY) || "null") || {
 let searchQuery = "";
 let feedOffset = 0;
 let feedList = [];
-const FEED_PAGE_SIZE = 12;
+const FEED_PAGE_SIZE = 15;
 
 const gridEl = document.getElementById("imageGrid");
 const searchInput = document.getElementById("searchInput");
@@ -304,7 +304,7 @@ function createPhotoTile(img) {
   tile.innerHTML = `
     <div class="tile-skeleton"></div>
     <div class="tile-spinner"></div>
-    <img src="${img.imgUrl}" alt="${img.title}" loading="lazy" />
+    <img src="${img.imgUrl}" alt="${img.title}" loading="lazy" draggable="false" />
     <button class="float-dl-btn" title="Download">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
         <path d="M12 3v12"></path>
@@ -326,11 +326,35 @@ function createPhotoTile(img) {
   return tile;
 }
 
+function preloadImages(urls) {
+  return Promise.all(urls.map(src => new Promise(resolve => {
+    const im = new Image();
+    im.onload = im.onerror = () => resolve();
+    im.src = src;
+  })));
+}
+
 function appendNextBatch() {
   if (feedOffset >= feedList.length) return;
   const batch = feedList.slice(feedOffset, feedOffset + FEED_PAGE_SIZE);
   feedOffset += batch.length;
-  batch.forEach(img => gridEl.appendChild(createPhotoTile(img)));
+
+  // placeholder tiles first
+  const placeholders = [];
+  batch.forEach(img => {
+    const tile = createPhotoTile(img);
+    gridEl.appendChild(tile);
+    placeholders.push(tile);
+  });
+
+  // preload all 15 in parallel, then reveal
+  const urls = batch.map(x => x.imgUrl);
+  preloadImages(urls).then(() => {
+    placeholders.forEach(tile => {
+      tile.classList.add("batch-ready");
+    });
+  });
+
   updateSentinel();
 }
 

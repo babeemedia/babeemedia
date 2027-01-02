@@ -1393,3 +1393,35 @@ body {
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: #2a2f38; border-radius: 8px; }
 ::-webkit-scrollbar-thumb:hover { background: #3a404c; }
+
+/* Placeholder ash-border card with shimmer animation while loading */
+.photo-tile.loading {
+  border: 1px solid rgba(176, 190, 206, 0.35);
+  background: var(--surface-2);
+}
+.photo-tile.loading .tile-skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(176,190,206,0.06) 20%,
+    rgba(176,190,206,0.16) 40%,
+    rgba(176,190,206,0.06) 60%
+  );
+  background-size: 200% 100%;
+  animation: babeeShimmer 1.4s ease-in-out infinite;
+  z-index: 1;
+}
+.photo-tile.loading img { opacity: 0; }
+.photo-tile.loaded img { opacity: 1; transition: opacity 0.35s ease; }
+
+/* Hide download button until image loaded */
+.photo-tile.loading .float-dl-btn { opacity: 0; pointer-events: none; }
+.photo-tile.loaded .float-dl-btn { opacity: 1; transition: opacity 0.25s ease; }
+
+/* Batch-ready fade */
+.photo-tile.batch-ready { animation: babeeFadeIn 0.3s ease; }
+@keyframes babeeFadeIn {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
