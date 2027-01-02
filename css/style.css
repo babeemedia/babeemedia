@@ -132,9 +132,7 @@ body::after {
 @media (min-width: 680px) {
   .masonry-grid { column-count: 3; column-gap: 14px; }
 }
-@media (min-width: 980px) {
-  .masonry-grid { column-count: 4; column-gap: 16px; }
-}
+
 
 .photo-tile {
   position: relative;
@@ -1527,12 +1525,8 @@ body {
   column-count: 2;
   column-gap: 10px;
 }
-@media (min-width: 700px) {
-  .masonry-grid { column-count: 3; column-gap: 14px; }
-}
-@media (min-width: 980px) {
-  .masonry-grid { column-count: 4; column-gap: 16px; }
-}
+
+
 .feed-batch {
   margin-bottom: 4px;
 }
