@@ -1463,10 +1463,10 @@ body {
   align-items: start;
 }
 @media (min-width: 700px) {
-  .masonry-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  
 }
 @media (min-width: 980px) {
-  .masonry-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  
 }
 
 /* Each tile: normal flow, no column-break */
@@ -1643,4 +1643,18 @@ body {
 @media (min-width: 980px) {
   .masonry-grid,
   .feed-batch { column-count: 2 !important; column-gap: 14px !important; }
+}
+
+/* FINAL: column masonry, 2 columns everywhere */
+.masonry-grid {
+  display: block !important;
+  column-count: 2 !important;
+  column-gap: 10px !important;
+  grid-template-columns: none !important;
+}
+@media (min-width: 700px) {
+  .masonry-grid { column-count: 2 !important; column-gap: 12px !important; }
+}
+@media (min-width: 980px) {
+  .masonry-grid { column-count: 2 !important; column-gap: 14px !important; }
 }
