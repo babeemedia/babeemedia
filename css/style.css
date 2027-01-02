@@ -1425,3 +1425,34 @@ body {
   from { opacity: 0.6; }
   to { opacity: 1; }
 }
+
+/* ===== Remove spinner; use soft ash shimmer ===== */
+.photo-tile .tile-spinner { display: none !important; }
+
+.photo-tile.loading {
+  border: 1px solid rgba(176, 190, 206, 0.35);
+  background: var(--surface-2);
+}
+.photo-tile.loading .tile-skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(176, 190, 206, 0.04) 20%,
+    rgba(176, 190, 206, 0.14) 45%,
+    rgba(176, 190, 206, 0.04) 70%
+  );
+  background-size: 200% 100%;
+  animation: babeeShimmer 1.5s ease-in-out infinite;
+  z-index: 1;
+}
+.photo-tile.loading img { opacity: 0; }
+.photo-tile.loaded img { opacity: 1; transition: opacity 0.35s ease; }
+
+.photo-tile.loading .float-dl-btn { opacity: 0; pointer-events: none; }
+.photo-tile.loaded .float-dl-btn { opacity: 1; transition: opacity 0.25s ease; }
+
+@keyframes babeeShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

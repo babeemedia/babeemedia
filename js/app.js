@@ -334,28 +334,80 @@ function preloadImages(urls) {
   })));
 }
 
+function createPlaceholderCard(img) {
+  const tile = document.createElement("div");
+  tile.className = "photo-tile loading";
+  tile.dataset.imgId = img.id;
+  tile.innerHTML = `
+    <div class="tile-skeleton"></div>
+    <img data-src="${img.imgUrl}" alt="${img.title}" draggable="false" />
+    <button class="float-dl-btn" title="Download">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M12 3v12"></path>
+        <path d="m7 10 5 5 5-5"></path>
+        <path d="M5 21h14"></path>
+      </svg>
+      Download
+    </button>
+  `;
+  return tile;
+}
+
+function revealTile(tile, img) {
+  const imgEl = tile.querySelector("img");
+  imgEl.onload = () => {
+    tile.classList.remove("loading");
+    tile.classList.add("loaded");
+  };
+  imgEl.onerror = () => {
+    tile.classList.remove("loading");
+    tile.classList.add("loaded", "img-error");
+  };
+  imgEl.src = img.imgUrl;
+  if (imgEl.complete && imgEl.naturalWidth > 0) {
+    tile.classList.remove("loading");
+    tile.classList.add("loaded");
+  }
+
+  imgEl.addEventListener("click", () => openDetailModal(img));
+  tile.querySelector(".float-dl-btn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    openDownloadModal(img);
+  });
+}
+
 function appendNextBatch() {
   if (feedOffset >= feedList.length) return;
+
   const batch = feedList.slice(feedOffset, feedOffset + FEED_PAGE_SIZE);
   feedOffset += batch.length;
 
-  // placeholder tiles first
-  const placeholders = [];
+  // ১) সব ১৫টি placeholder কার্ড আগে বসাও (অ্যাশ shimmer)
+  const tiles = [];
   batch.forEach(img => {
-    const tile = createPhotoTile(img);
+    const tile = createPlaceholderCard(img);
     gridEl.appendChild(tile);
-    placeholders.push(tile);
+    tiles.push({ tile, img });
   });
 
-  // preload all 15 in parallel, then reveal
-  const urls = batch.map(x => x.imgUrl);
-  preloadImages(urls).then(() => {
-    placeholders.forEach(tile => {
-      tile.classList.add("batch-ready");
-    });
-  });
+  // ২) ১৫টি ছবি প্যারালালে প্রিলোড করো
+  const promises = tiles.map(({ tile, img }) => new Promise(resolve => {
+    const probe = new Image();
+    probe.onload = () => {
+      revealTile(tile, img);
+      resolve();
+    };
+    probe.onerror = () => {
+      revealTile(tile, img);
+      resolve();
+    };
+    probe.src = img.imgUrl;
+  }));
 
-  updateSentinel();
+  // ৩) সব ১৫টি শেষ হলে sentinel আপডেট
+  Promise.all(promises).then(() => {
+    updateSentinel();
+  });
 }
 
 function updateSentinel() {
