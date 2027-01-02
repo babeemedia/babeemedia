@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunny Leone HD Wallpapers, Photos & Bio — BaBee</title>
+  <meta name="description" content="Explore Sunny Leone's biography, filmography, editorial photos, and HD wallpapers on BaBee." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../css/style.css?v=18" />
+  <link rel="stylesheet" href="../css/bio.css?v=7" />
+</head>
+<body class="bio-body">
+  <header class="site-header">
+    <div class="header-inner bio-header">
+      <div class="bio-brand-wrap">
+        <a href="../index.html" class="brand"><span class="brand-word"><span class="brand-ba">Ba</span><span class="brand-bee">Bee</span></span></a>
+        <span class="bio-text">Bio</span>
+      </div>
+      <div class="bio-header-actions">
+        <a href="../bio.html" class="bio-all-btn" title="All Bios">All</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="bio-main">
+    <article class="bio-profile">
+      <div class="bio-profile-head">
+        <img src="https://i.ibb.co/qYjFxW2Q/52211.jpg" alt="Sunny Leone" class="bio-profile-photo" draggable="false" />
+        <div>
+          <h1>Sunny Leone</h1>
+          <p class="bio-profile-tag">Actress, performer, entrepreneur & media personality</p>
+          <ul class="bio-facts">
+            <li><strong>Born:</strong> May 13, 1981</li>
+            <li><strong>Occupation:</strong> Actress, Model, Entrepreneur, Host</li>
+            <li><strong>Known for:</strong> Jism 2, Ragini MMS 2, Bigg Boss, Splitsvilla, Ek Paheli Leela</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bio-profile-text">
+        <p>Sunny Leone (born Karenjit Kaur Vohra) is an actress, model, performer, and entrepreneur born in Sarnia, Ontario, Canada. After entering mainstream Indian television via Bigg Boss (Season 5), she transitioned into Hindi and regional cinema with Jism 2 (2012), following it up with commercial titles including Ragini MMS 2, Ek Paheli Leela, and Mastizaade.</p>
+        <p>Alongside her acting career, she has built a visible presence in music videos, dance numbers, and reality/hosting formats—including Splitsvilla—while expanding into consumer ventures such as the cosmetics line Star Struck by Sunny Leone.</p>
+        <p>Away from the screen, she is widely covered for red carpet appearances, high-glamour editorial shoots, and family life with her husband, Daniel Weber, and their three children.</p>
+      </div>
+
+      <div class="bio-gallery-head">
+        <h2>Gallery</h2>
+        <p><a class="tag-link" href="../tag.html?tag=SunnyLeone">#SunnyLeone</a> <a class="tag-link" href="../tag.html?tag=Bollywood">#Bollywood</a> <a class="tag-link" href="../tag.html?tag=Actress">#Actress</a> <a class="tag-link" href="../tag.html?tag=EditorialLook">#EditorialLook</a> <a class="tag-link" href="../tag.html?tag=RedCarpet">#RedCarpet</a> <a class="tag-link" href="../tag.html?tag=Glamour">#Glamour</a></p>
+      </div>
+      <div id="bioGallery" class="bio-gallery"></div>
+    </article>
+  </main>
+
+  <!-- Download Modal -->
+  <div id="downloadModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <button class="modal-close" data-close="downloadModal">&times;</button>
+      <h3>Unlocking Download...</h3>
+      <div class="ad-slot ad-banner" id="adSlot1"><script>
+  atOptions = { 'key' : '3cec4bd4aa702105face9d9c4d0ad39e', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/3cec4bd4aa702105face9d9c4d0ad39e"></script></div>
+      <div class="ad-slot ad-rect" id="adSlot2"><script>
+  atOptions = { 'key' : 'fc2ab2b85c7b3d75517e9f869d34920b', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/fc2ab2b85c7b3d75517e9f869d34920b"></script></div>
+      <p class="countdown-text" id="countdownText">Please wait 10 seconds...</p>
+      <button id="unlockDownloadBtn" class="btn btn-primary" disabled>Download Now</button>
+    </div>
+  </div>
+
+  <footer class="bio-footer">
+    <span>© 2026 BaBee. All rights reserved.</span>
+    <span class="bio-footer-tag">Visuals, distilled.</span>
+  </footer>
+
+  <script>
+    let pendingUrl = "";
+    let countdownTimer = null;
+
+    function openDownloadModal(url) {
+      pendingUrl = url;
+      const modal = document.getElementById("downloadModal");
+      const btn = document.getElementById("unlockDownloadBtn");
+      const txt = document.getElementById("countdownText");
+      btn.disabled = true;
+      btn.textContent = "Download Now";
+      txt.textContent = "Please wait 10 seconds...";
+      modal.classList.remove("hidden");
+
+      let s = 10;
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        s--;
+        if (s > 0) txt.textContent = "Please wait " + s + " second" + (s > 1 ? "s" : "") + "...";
+        else {
+          clearInterval(countdownTimer);
+          txt.textContent = "Download unlocked!";
+          btn.disabled = false;
+        }
+      }, 1000);
+    }
+
+    document.getElementById("unlockDownloadBtn").addEventListener("click", async () => {
+      if (!pendingUrl) return;
+      try {
+        const res = await fetch(pendingUrl);
+        const blob = await res.blob();
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "babee-photo.jpg";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      } catch (err) {
+        window.open(pendingUrl, "_blank");
+      }
+      document.getElementById("downloadModal").classList.add("hidden");
+    });
+
+    document.querySelector("[data-close='downloadModal']").addEventListener("click", () => {
+      document.getElementById("downloadModal").classList.add("hidden");
+      clearInterval(countdownTimer);
+    });
+
+    fetch("https://raw.githubusercontent.com/babeemedia/babeemedia/main/data/images.json?t=" + Date.now(), { cache: "no-store" })
+      .then(r => r.json()).then(images => {
+        function norm(s) {
+          return String(s || "").toLowerCase().replace(/^#/, "").replace(/[-_s.]+/g, "");
+        }
+        const nameNorm = norm("Sunny Leone");
+        const slugNorm = norm("sunny-leone");
+
+        // শুধু বায়োর নামের সাথে মিলে থাকা হ্যাশট্যাগ (জেনেরিক #Bollywood ইত্যাদি বাদ)
+        const matched = (images || []).filter(img => {
+          const hashes = (img.hashtags || []).map(norm);
+          return hashes.some(h =>
+            h.includes(nameNorm) || nameNorm.includes(h) ||
+            h.includes(slugNorm) || slugNorm.includes(h)
+          );
+        }).slice(0, 12);
+        const gallery = document.getElementById("bioGallery");
+        if (!matched.length) {
+          gallery.innerHTML = "<p class='bio-gallery-empty'>No images yet.</p>";
+          return;
+        }
+        matched.forEach(img => {
+          const tile = document.createElement("div");
+          tile.className = "bio-gallery-tile";
+          tile.innerHTML = '<img src="' + img.imgUrl + '" alt="' + img.title + '" loading="lazy" draggable="false" />' +
+            '<button class="bio-dl-btn">Download</button>';
+          tile.querySelector(".bio-dl-btn").addEventListener("click", () => openDownloadModal(img.imgUrl));
+          gallery.appendChild(tile);
+        });
+      });
+  </script>
+</body>
+</html>
